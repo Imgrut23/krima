@@ -106,7 +106,7 @@ body.tv footer{display:none}
    Вставьте сюда значения из Firebase Console: Project settings -> Your apps -> Web app -> firebaseConfig.
    databaseURL берите из раздела Realtime Database (для Европы выглядит как https://ИМЯ-default-rtdb.europe-west1.firebasedatabase.app).
    Пока databaseURL пустой, игра работает на одном устройстве, как раньше. */
-const FB={apiKey:"",authDomain:"",databaseURL:"",projectId:"",appId:""};
+const FB={apiKey:"",authDomain:"krima-a58a4.firebaseapp.com",databaseURL:"https://krima-a58a4-default-rtdb.europe-west1.firebasedatabase.app",projectId:"krima-a58a4",appId:""};
 const FBOK=/^https:\/\/.+/.test(FB.databaseURL);
 const V=["Верю","Не верю"],$=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),A=$("#app");
 const t=(q,b,e)=>["p",q,V,b?0:1,e];
