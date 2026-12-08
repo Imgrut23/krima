@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Штаб: охота</title>
+<meta name="claude:search" content="Настольная игра для 2–3 команд по лекциям криминологии: фишки идут по кольцевому полю, кубик, вопросы по темам, опознание «подозреваемого» по досье, мемори, погоня за беглецом, колесо бонусов и предметы, которые помогают или мешают. Похожа на настолку-ходилку. Ведущий управляет с телефона и видит ответы, команды смотрят на телевизор.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8ecef;--p:#fff;--ink:#14212b;--mut:#5b6b78;--ln:#c3ccd3;--c0:#d2403a;--c1:#2f6fde;--c2:#c98a00;--ok:#1f9d55;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1820;--p:#162530;--ink:#e6edf2;--mut:#93a5b3;--ln:#2a3d4b;--c0:#ff6b63;--c1:#6fa0ff;--c2:#f0b429;--ok:#3ecf80}}
+:root[data-theme="dark"]{--bg:#0e1820;--p:#162530;--ink:#e6edf2;--mut:#93a5b3;--ln:#2a3d4b;--c0:#ff6b63;--c1:#6fa0ff;--c2:#f0b429;--ok:#3ecf80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "PT Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,.f{font-family:Oswald,Impact,sans-serif;font-weight:700;letter-spacing:.02em}
+main{max-width:980px;margin:0 auto;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:10px 18px;font-weight:700}
+.btn.g{background:none;color:var(--ink);border:2px solid var(--ln)}
+.sb{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tm{flex:1;min-width:140px;background:var(--p);border:2px solid var(--ln);border-left:10px solid var(--k);border-radius:6px;padding:8px 12px}
+.tm.on{border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 30%,transparent)}
+.tm b{font-size:28px;display:block;line-height:1.1}
+.jk{font-size:13px;border:1px dashed var(--mut);background:none;border-radius:4px;padding:2px 8px;margin-top:4px}
+.jk.a{background:var(--k);color:#fff;border-style:solid}.jk:disabled{opacity:.35}
+.bd{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sec{background:var(--p);border:2px solid var(--ln);border-radius:4px 14px 4px 4px;padding:12px}
+.sec.o{border-color:var(--k);border-width:3px}
+.sec h2{margin:0 0 8px;font-size:18px}
+.sec small{display:block;color:var(--k);font-weight:700;min-height:18px}
+.ch{display:flex;gap:6px}
+.ch button{flex:1;padding:9px 0;border:2px solid var(--ink);background:none;border-radius:4px;font-family:Oswald,sans-serif;font-weight:700}
+.ch button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.ch button:disabled{border-color:var(--k,var(--ln));background:var(--k,none);color:#fff;cursor:default;opacity:1}
+.ch button.x{color:var(--mut);background:none;border-color:var(--ln);text-decoration:line-through}
+.m{position:fixed;inset:0;background:rgba(5,12,18,.72);display:flex;align-items:center;justify-content:center;padding:12px;z-index:9;overflow:auto}
+.bx{background:var(--p);border-radius:8px;border-top:12px solid var(--k);max-width:640px;width:100%;padding:18px}
+.bx h2{margin:4px 0 12px;font-size:24px;line-height:1.2}
+.tg{color:var(--mut);font-size:14px}
+.bar{height:6px;background:var(--ln);border-radius:3px;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--k);width:100%;transition:width 1s linear}
+.op{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border:2px solid var(--ln);background:none;border-radius:6px}
+.op:hover:not(:disabled){border-color:var(--ink)}
+.op.no{border-color:var(--c0);text-decoration:line-through;opacity:.6}.op.yes{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.ck{display:flex;gap:10px;align-items:center;padding:10px;border:2px solid var(--ln);border-radius:6px;margin:6px 0}
+.ck input{width:22px;height:22px}
+.ex{margin-top:12px;padding:10px;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.st input{display:block;width:100%;margin:6px 0;padding:10px;font:inherit;border:2px solid var(--ln);border-left:10px solid var(--k);border-radius:6px;background:var(--bg);color:var(--ink)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}@media(max-width:820px){.gm{grid-template-columns:1fr}}
+.bw{position:relative;max-width:660px;width:100%;margin:auto}.bw svg{width:100%;height:auto;display:block}
+.cl{fill:var(--p);stroke:var(--ln);stroke-width:3}.cl.L{fill:var(--c2)}.cl.S{fill:var(--c1)}.cl.F{fill:var(--ok)}
+.tk{transition:transform .28s ease-out}
+.ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.dc{font:700 60px Oswald,sans-serif;width:92px;height:92px;display:grid;place-items:center;background:var(--p);border:4px solid var(--ink);border-radius:18px}
+.fg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.fc{border:2px solid var(--ln);border-radius:8px;padding:8px;background:none;text-align:left}.fc:hover:not(:disabled){border-color:var(--ink)}.fc svg{width:100%;height:auto;max-height:120px;border-radius:4px}.fc ul{margin:6px 0 0;padding-left:18px;font-size:14px}.fc.yes{border-color:var(--ok);border-width:3px}.fc.no{border-color:var(--c0);border-width:3px;opacity:.7}
+.bx{max-height:94vh;overflow:auto}
+.cl.M{fill:#8e6bbf}.cl.G{fill:#e07a2f}.cl.C{fill:#2aa198}#rn{transition:left .3s,top .3s}
+.sh{animation:shk .15s infinite}@keyframes shk{50%{transform:rotate(12deg)}}
+.cf{position:fixed;top:-40px;font-size:28px;font-style:normal;animation:fl 3s linear infinite;pointer-events:none}@keyframes fl{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.cf,.sh{animation:none}}
+.cl.R{fill:#d94f8c}.cl.K{fill:#4c8c4a}
+
+.hb{background:color-mix(in srgb,var(--ok) 12%,transparent);border-left:4px solid var(--ok);padding:6px 10px;font-size:13px;margin:0 0 10px}
+.hk{color:var(--ok);font-weight:700}
+.hbd{margin-top:12px}.hbd summary{cursor:pointer;padding:10px;font-weight:700;background:var(--p);border:2px solid var(--ln);border-radius:6px}
+.hbd .lgd{display:none}
+#sd{display:flex;flex-direction:column;gap:8px}
+#sd .tm{flex:none}
+.hc .rr{display:flex;gap:12px;align-items:center;margin-top:8px}
+.hc .btn{flex:1;font-size:20px;padding:16px}
+.hc .dc{width:64px;height:64px;font-size:38px;border-radius:12px;border-width:3px;flex:none}
+.lg{color:var(--ink)}
+body.tv footer{display:none}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1;padding:10px;border:2px solid var(--ln);background:var(--p);border-radius:6px;font-weight:700}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.am{position:fixed;inset:0;background:var(--bg);z-index:8;overflow:auto;padding:12px;padding-top:max(12px,env(safe-area-inset-top,0px))}.am h3{margin:18px 0 6px;font-family:Oswald,sans-serif}.ar{background:var(--p);border:2px solid var(--ln);border-radius:6px;padding:8px 12px;margin:6px 0}.am .tabs{position:sticky;top:0;background:var(--bg);padding:4px 0}
+.tv main{max-width:none;padding:16px}
+.tv .gm{grid-template-columns:minmax(0,1fr) minmax(300px,32vw);gap:24px}
+.tv .bw{max-width:min(100%,calc(100vh - 40px))}
+.tv #sd{font-size:clamp(16px,2.4vh,30px)}
+.tv .tm{padding:12px 18px}
+.tv .tm b{font-size:clamp(28px,4.6vh,56px)}
+.tv .lg{font-size:clamp(18px,3vh,34px)}
+.tv .ct .dc{width:14vh;height:14vh;font-size:9vh}
+.tv .ct .tg{font-size:clamp(12px,1.8vh,20px);max-width:36vh}
+.tv .m{pointer-events:none}
+.tv .bx{max-width:min(1200px,94vw);font-size:clamp(20px,2.9vh,36px)}
+.tv .bx h2{font-size:clamp(28px,4.8vh,56px)}
+.tv .bx .btn{display:none}
+.tv .op{padding:16px;font-size:inherit}
+.tv .tg{font-size:inherit}
+.tv .fc{font-size:clamp(16px,2.3vh,28px)}
+.tv .fc svg{max-height:22vh}
+.tv .fc ul{font-size:inherit}
+.tv .ck{padding:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.rd .op,.rd .fc,.rd .mc,.rd .od,.rd .btn{pointer-events:none}
+.rd .bx::after{content:"👀 Сейчас отвечает другая команда";display:block;margin-top:12px;color:var(--mut);font-size:14px}
+.jc{font:700 30px Oswald,sans-serif;text-transform:uppercase;width:5em;padding:8px 12px;border:2px solid var(--ln);border-radius:6px;background:var(--p);color:var(--ink);text-align:center;letter-spacing:.2em}
+.ph .lgd{display:none}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head><body><main id="app"></main><footer>© 2026 Арсений Сарычев</footer>
+<script>
+/* ===== НАСТРОЙКИ FIREBASE =====
+   Вставьте сюда значения из Firebase Console: Project settings -> Your apps -> Web app -> firebaseConfig.
+   databaseURL берите из раздела Realtime Database (для Европы выглядит как https://ИМЯ-default-rtdb.europe-west1.firebasedatabase.app).
+   Пока databaseURL пустой, игра работает на одном устройстве, как раньше. */
+const FB={apiKey:"",authDomain:"",databaseURL:"",projectId:"",appId:""};
+const FBOK=/^https:\/\/.+/.test(FB.databaseURL);
+const V=["Верю","Не верю"],$=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),A=$("#app");
+const t=(q,b,e)=>["p",q,V,b?0:1,e];
+const S0=[["🔎","Предмет науки"],["📜","История и теории"],["🧩","Причины и условия"],["🎯","Виктимология"],["📊","Методы и статистика"],["🔮","Прогнозирование"],["🛡️","Предупреждение"],["🔁","Рецидив и профессионалы"],["⚠️","Насилие и хулиганство"]];
+const D0=[
+t("Термин «криминология» ввёл Рафаэль Гарофало в 1885 г.",1,"Верно: 1885 г., труд «Criminologia»."),
+["o","Кто лишний в предмете криминологии?",["Преступность","Детерминанты","Квалификация состава преступления","Предупреждение"],2,"Квалификация — задача уголовного права."],
+["s","Субъект преступления и личность преступника: в чём разница?",["Субъект — юридически значимые признаки","Личность — социальные, ролевые, нравственно-психологические черты","Криминология изучает человека шире, чем признаки субъекта"]],
+t("Ломброзо: «прирождённого» преступника можно узнать по внешним признакам, и проверки это подтвердили.",0,"Нет: позднейшие проверки устойчивых отличий не нашли."),
+["p","Кто показал преступность как массовое социальное явление с повторяемостью и закономерностью?",["Ломброзо","Кетле","Беккариа"],1,"Кетле — основатель социологического направления."],
+["p","Цели общества — «успех и богатство», а законных способов их достичь нет. Какая это теория?",["Аномии (Дюркгейм, Мертон)","Дифференциальной ассоциации","Классической школы"],0,"Разрыв целей и легальных средств — суть аномии."],
+t("Условие само порождает преступность, а причина лишь создаёт возможность её действия.",0,"Наоборот: причина порождает, условие создаёт возможность."),
+["o","Кто лишний среди подходов к причинности?",["Кондиционалистский","Традиционный","Интеракционистский","Антропометрический"],3,"Антропометрия — не подход к причинности."],
+t("Виктимность означает, что человек неизбежно станет жертвой преступления.",0,"Нет: виктимность — не фатальность, а риск."),
+["p","Из чего складывается механизм виктимизации?",["Виктимность жертвы + криминогенность преступника + криминогенная ситуация","Мотив + умысел + последствия","Причина + условие + фактор"],0,"Нейтрализуй один элемент — риск снижается."],
+["p","Инкассатор пострадал при нападении, ведя себя законопослушно. Какая у него виктимность?",["Виновная (субъективно-поведенческая)","Невиновная (социально-ролевая)","Случайная"],1,"Роль и функции: инкассаторы, охранники, полицейские."],
+t("Коэффициент преступности — это число зарегистрированных преступлений на 100 000 населения.",1,"Верно: делим на численность населения и умножаем на 100 000."),
+["o","Кто лишний среди средних величин?",["Среднее арифметическое","Мода","Медиана","Сводка"],3,"Сводка — подсчёт и обобщение первичных данных."],
+["p","Экстраполяция в прогнозировании — это…",["Перенос тенденций из прошлого в будущее","Опрос экспертов","Построение модели"],0,"Ряды данных продлеваем в будущее."],
+t("Первичный прогноз оценивает эффективность мер, а вторичный — развитие преступности в целом.",0,"Наоборот: первичный — развитие, вторичный — эффективность мер."),
+["s","Расскажи, как строится прогноз (7 этапов)",["Постановка задачи и информационная база","Анализ объекта и построение модели","Разработка прогноза, оценка достоверности и управленческое решение"]],
+["p","Кто сказал: «мудрый законодатель предупредит преступление, чтобы не быть вынужденным наказывать»?",["Беккариа","Вольтер","Платон"],0,"Чезаре Беккариа."],
+["o","Кто лишний среди принципов предупреждения?",["Законность","Гуманность","Неотвратимая жестокость","Научность"],2,"Такого принципа нет."],
+["s","Общесоциальное и специальное предупреждение",["Общесоциальное — крупномасштабные меры развития общества","Специальное — меры против преступности","Специальное ведут органы с нормативно закреплёнными функциями"]],
+t("Судимости за преступления, совершённые до 18 лет, при признании рецидива не учитываются.",1,"Верно: ст. 43 УК, ч. 4."),
+t("В 2025 г. число убийств в Беларуси снизилось на 11 %.",1,"Верно: по итогам 2025 г."),
+["o","Что НЕ относится к особенностям насильственной преступности?",["Бытовая и досуговая сфера","Нередко особая жестокость","Латентность отдельных видов","Совершается только в одиночку"],3,"Бывает и групповой, и организованной."],
+["s","Хулиганство и насильственная преступность",["Хулиганство — форма насильственного преступления","Хулиганство часто предшествует тяжким преступлениям против личности","Его уровень связан с показателями насильственной преступности"]]
+];
+const N=36,ty=i=>"FQMQRGQLQSQKCRQGLQMQSQRKQCGQLQMRQSKQ"[i],sl=ms=>new Promise(r=>setTimeout(r,ms));
+const xy=i=>{i%=N;let x,y;if(i<9){x=i;y=0}else if(i<18){x=9;y=i-9}else if(i<27){x=9-(i-18);y=9}else{x=0;y=9-(i-27)}return[30+x*60,30+y*60]};
+const R=[
+["Кто из них типичный антисоциальный рецидивист?",[["Андрей",34,["Восемь лет на одном заводе","Женат, двое детей","Не судим"]],["Виктор",41,["Трижды судим за умышленные преступления","Не работает, семья распалась","Общается с ранее судимыми"]],["Игорь",29,["Судим в 17 лет за драку","Сейчас работает, есть семья","Других нарушений нет"]],["Павел",47,["Часто менял работу, развёлся","Не судим","Тяжело переживает кризис"]]],1,"Рецидив: судимость, потеря работы и семьи, связи с судимыми. Судимость до 18 лет в рецидив не засчитывается (ст. 43 УК). Антисоциальный тип самый опасный: около 40 % рецидивистов."],
+["Кто из них преступник-профессионал (карманник)?",[["Денис",26,["Однажды украл телефон из-за долгов","Работает, раскаивается"]],["Олег",38,["Нигде не работает","Годами кражи из карманов в транспорте","Знаком со скупщиками и «коллегами»"]],["Сергей",45,["Один раз осуждён за растрату","Сейчас в строительной бригаде"]],["Роман",33,["Задерживали за пьяное хулиганство","Специализации и дохода от краж нет"]]],1,"Профессионал: постоянство, специализация, преступный доход, связь с преступной средой."],
+["Кто из них самая вероятная жертва телефонных мошенников?",[["Карина",24,["Никому не называет коды","Блокирует карту при подозрении"]],["Максим",35,["Проверяет ссылки","Перезванивает в банк сам"]],["Нина",68,["Живёт одна, охотно болтает с незнакомыми","Уже называла код из СМС «сотруднику банка»","Слабо разбирается в интернете"]],["Алексей",50,["Инкассатор, законопослушен","Риск — от профессии, не от доверчивости"]]],2,"Виктимность: легковерие, слабая цифровая грамотность, передача кодов — социальная инженерия."],
+["В чьём досье больше признаков группы риска по насильственным преступлениям?",[["Василий",31,["Работает, женат","Занимается спортом"]],["Егор",22,["Студент, волонтёр","Один штраф за парковку"]],["Леонид",46,["Тренер детской секции","Не пьёт, хорошие отзывы"]],["Артём",27,["Нигде не работает, развод","Хулиганство в 20 лет","Злоупотребляет алкоголем"]]],3,"Это вероятность, а не приговор: безработица, развод, алкоголь и ранее хулиганство — факторы риска."],
+["Кто из подростков в группе риска?",[["Данил",15,["Семья распалась, отец злоупотребляет алкоголем","Нигде не занят после школы","Друзья из компании с правонарушениями"]],["Ева",16,["Полная семья, родители в курсе дел","Музыкальная школа"]],["Марк",14,["Секция плавания","Хорошо учится"]],["Илья",17,["Подрабатывает на каникулах","Ходит в кружок"]]],0,"Разрушение семьи, алкоголизм, отсутствие досуга и компания сверстников — условия подростковой преступности."],
+["Кто из них «злостный» преступник по типологии?",[["Никита",19,["Один раз ввязался в драку из-за ситуации","Раскаялся, больше не нарушал"]],["Аркадий",33,["Умышленные кражи годами, корыстные взгляды","Пренебрегает моралью","Повторность и рецидив"]],["Тимур",24,["Правонарушает, когда подбивает компания","Поведение неустойчивое"]],["Глеб",30,["Исправился после наказания","Работает, содержит семью"]]],1,"Злостный: глубокая и стойкая антисоциальная направленность. Остальные: случайный, неустойчивый и посткриминальная стадия."]
+];
+const SX=[
+["p","Какая функция криминологии отвечает на вопрос «почему происходит»?",["Описательная","Объяснительная","Прогностическая"],1,"Описательная — что, объяснительная — почему, прогностическая — что вероятно."],
+t("Классическая школа объясняет всю причинность преступности.",0,"Нет: она объясняет норму ответственности, но не всю причинность."),
+["p","Как действует криминогенная ситуация?",["Взаимодействует с установками личности и обусловливает поведение","Это любая жизненная трудность","Бывает только экстремальной"],0,"Ситуация + личностные ориентации = поведение."],
+["o","Кто лишний среди видов виктимизации?",["Случайная","Латентная","Рецидивная","Конституционная"],3,"Такого вида в лекции нет."],
+["p","Что даёт метод «опрос»?",["Установки, мнения, опыт","Только официальные цифры","Мнения специалистов"],0,"Мнения специалистов — это метод экспертных оценок."],
+["p","Для чего нужно криминологическое прогнозирование?",["Информация субъектам предупреждения","Наказание виновных","Подсчёт судимостей"],0,"Согласованные и систематические решения."]];
+const NS5=[t("Антисоциальная направленность — главный критерий типологии личности преступника.",1,"Верно."),
+["s","Критерии общественной опасности личности преступника",["Повторность, рецидив","Мотивы и способ совершения","Формы отклоняющегося поведения"]]];
+const NS10=[t("Преступность несовершеннолетних — это преступления лиц 14–17 лет.",1,"Верно: и сами лица тоже."),
+["o","Кто лишний среди типов несовершеннолетних преступников?",["Случайные","Неустойчивые","Злостные","Профессиональные"],3,"По лекции: случайные, неустойчивые, злостные."],
+["p","Что такое семья для личности по лекции?",["Первичный институт социализации","Орган профилактики","Вторичный институт"],0,"Семья формирует личность первой."],
+["s","Меры ранней профилактики среди подростков",["Выявление неблагополучных семей","Компенсация недостатков семейного воспитания","Помощь в устройстве и позитивный досуг"]]];
+const TQ=[[D0[0],D0[1],D0[2],SX[0]],[D0[3],D0[4],D0[5],SX[1]],[D0[6],D0[7],SX[2]],[NS5[0],NS5[1]],[D0[8],D0[9],D0[10],SX[3]],[D0[11],D0[12],SX[4]],[D0[13],D0[14],D0[15],SX[5]],[D0[16],D0[17],D0[18]],[...NS10],[D0[19]],[D0[20],D0[21],D0[22]]];
+const D=[],DT=[];TQ.forEach((a,i)=>a.forEach(c=>{D.push(c);DT.push(i)}));
+const S=[...S0.slice(0,3),["🧑‍⚖️","Личность преступника"],...S0.slice(3,7),["🧒","Несовершеннолетние"],...S0.slice(7)];
+const EV=[["Профилактика сработала: +3 клетки","m3"],["Эксперты дали прогноз: бросай ещё раз","x"],["Находка при обыске: получи предмет","i"],["Передача дела: меняешься местами с лидером","sw"],["Пробка на дороге: твой следующий бросок только 1–3","slow"],["Допрос затянулся: пропускаешь следующий ход","skip"],["Утечка информации: случайный соперник получает предмет","gi"]];
+const IT={b:["🚀","Ускоритель","+3 к следующему броску"],c:["🎯","Точный бросок","сам выбираешь число 1–6"],t:["🦶","Подножка","соперник пропустит ход"],f:["🧊","Заморозка","у соперника бросок только 1–3"],a:["🛡","Алиби","само отменит помеху"]};
+const WH=[["🚀 Ускоритель в рюкзак","gb"],["🎯 Точный бросок в рюкзак","gc"],["🦶 Подножка в рюкзак","gt"],["🧊 Заморозка в рюкзак","gf"],["🛡 Алиби в рюкзак","ga"],["+2 клетки вперёд","m2"],["Бросай ещё раз","x"],["Случайный соперник пропускает ход","ho"],["Ты в пробке: бросок только 1–3","slow"]];
+const PR=[["Виктимность","Риск стать жертвой"],["Латентность","Неучтённая часть преступности"],["Экстраполяция","Перенос тенденций в будущее"],["Аномия","Разрыв целей и средств"],["Мода","Самое частое значение в ряду"],["Рецидив","Новое умышленное преступление при судимости"],["Сводка","Подсчёт и обобщение первичных данных"],["Квалификация","Задача уголовного права, не криминологии"],["Коэффициент преступности","Число преступлений на 100 000 населения"],["Первичный прогноз","Развитие преступности"],["Вторичный прогноз","Эффективность мер"],["Семья","Первичный институт социализации"]];
+const DK={};
+function draw(key,n,pref){const u=DK[key]||(DK[key]=[]);let a=[...Array(n).keys()].filter(i=>!u.includes(i));if(!a.length){u.length=0;a=[...Array(n).keys()]}let c=pref?a.filter(i=>pref.includes(i)):[];if(!c.length)c=a;const x=c[Math.random()*c.length|0];u.push(x);return x}
+const ri=()=>"bctfa"[draw("i",5)];
+let AC,mu=0,tv,cr,st=0,who=0,fk=0,CARD=0,JURY=0,MID=0,ACL=[],BZ=0,TM=-1,LASTO=null,LASTMD="",LC=-1;
+const HP=new URLSearchParams(location.hash.replace(/^#/,""));
+let MD=(HP.get("m")||location.hash.slice(1))=="tv"?"tv":HP.get("m")=="team"?"team":"host",RC=(HP.get("r")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4),RM=null,RMC=0,SQ=[],sndOn=0,GS=0,WN="",DV="🎲",SH=0,tmo=0,lastS="",lastM="",TG=-1,TW="",TKY="";
+const tvN=()=>RM?RM.peers().filter(p=>p.role=="tv").length:0,hb=()=>RM?'<div class="ho hb">🔒 Это видите только вы. На ТВ и в телефонах команд ответ скрыт.</div>':"";
+const bp=(f,d=.12,tp="sine",v=.08,t0=0)=>{if(MD=="host"&&RM&&tvN()>0){if(!mu){SQ.push([f,d,tp,v,t0]);sched()}return}if(mu||MD=="team"||(MD=="tv"&&!sndOn))return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=tp;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}};
+const SN={tick:()=>bp(520,.05,"square",.03),roll:()=>bp(330,.05,"square",.03),hit:()=>bp(740,.08),ok:()=>{bp(660,.12);bp(880,.2,"sine",.08,.12)},no:()=>bp(190,.3,"sawtooth",.05),win:()=>[523,659,784,1047].forEach((f,i)=>bp(f,.3,"triangle",.09,i*.16))};
+const BR={4:13,13:22,22:31,31:35};
+const TK=["Слоган: придумайте лозунг против телефонного мошенничества для пожилых","Сценка: сотрудник ОВД проводит профилактическую беседу с подростком и родителями","Мини-план: три мероприятия профилактики хулиганства в районе, с исполнителями и сроками","Объясните виктимность так, чтобы поняла бабушка","Памятка: три правила для школьников, как не стать жертвой преступления","Кейс: придумайте ситуацию, где криминогенная ситуация толкает человека на проступок, и как разорвать цепочку"];
+let T=[],P=[],F=[],I=[],cur=0,busy=0,cd,bs=0,lg="Бросай кубик!";
+const K=i=>`style="--k:var(--c${i})"`;
+function home(){GS=0;sched();if(MD=="tv")return tvWait();if(MD=="team")return teamWait();A.innerHTML=`<h1 style="font-size:44px;margin:20px 0 4px">Штаб: охота</h1><p style="max-width:56ch">Фишки идут по квадратному полю из 36 клеток. На клетках: вопросы, опознание подозреваемых, мемори, сборка по порядку, командные задания и колесо бонусов. На развилках 🔀 можно срезать по мосту, если ответить на карточку. Ошибку соперника можно перехватить, а командные задания оценивают остальные. Предметы помогают тебе или мешают другим, но очки и клетки никто не отнимает. Кто первым замкнёт круг, тот закрыл дело.</p><div class="st">${[0,1,2].map(i=>`<input id="n${i}" ${K(i)} value="${["Красные","Синие","Жёлтые"][i]}" aria-label="Команда ${i+1}">`).join("")}</div><p><button class="btn" onclick="go(2)">Играть вдвоём</button> <button class="btn" onclick="go(3)">Играть втроём</button></p><p class="tg">Ведущий видит ответы и управляет игрой, на ТВ показано поле, а каждая команда может играть со своего телефона: бросать кубик и отвечать.</p><p class="tg" id="rs"></p><div id="cn"></div><p><button class="jk" onclick="ansOpen()">📖 Ответы</button></p>`;connUI();rstat()}
+function go(n){T=[0,1,2].slice(0,n).map(i=>$("#n"+i).value||"Команда "+(i+1));P=T.map(()=>0);F=T.map(()=>({}));I=T.map(()=>[]);bs=0;lg="Бросай кубик!";cur=0;busy=0;GS=1;build()}
+function build(){let c=Object.entries(BR).map(([a,b])=>{const p=xy(+a),q=xy(b);return`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--c2)" stroke-width="4" stroke-dasharray="10 8"/>`}).join("");for(let i=0;i<N;i++){const[x,y]=xy(i),k=ty(i);c+=`<circle class="cl ${k}" cx="${x}" cy="${y}" r="25"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="22">${({F:"🏁",L:"🕵️",S:"🎴",M:"🧠",G:"🎁",C:"🧩",R:"🔀",K:"🤝"})[k]||S[i%11][0]}</text>`}
+const bw=`<div class="bw"><svg viewBox="0 0 600 600" role="img" aria-label="Игровое поле">${c}${T.map((t,i)=>`<g class="tk" id="t${i}" ${K(i)}><circle cy="-9" r="7" fill="var(--k)" stroke="#fff" stroke-width="2"/><path d="M-10 9Q0-8 10 9Z" fill="var(--k)" stroke="#fff" stroke-width="2"/></g>`).join("")}</svg><div class="ct"><div class="dc" id="dc">${DV}</div><div class="tg lgd" style="max-width:200px;text-align:center">🔎 тема · 🕵️ опознание · 🧠 мемори · 🧩 сборка · 🎁 бонус · 🎴 событие · 🤝 командное · 🔀 развилка (мост)</div></div>`;A.innerHTML=MD=="tv"?`<div class="gm">${bw}<div id="sd"></div></div>`:`${tabs()}<div id="sd"></div><details class="hbd" ${MD=="host"&&!(RM&&tvN())?"open":""}><summary>🗺 Показать поле</summary>${bw}</details>`;place();side()}
+function place(){P.forEach((p,i)=>{const e=$("#t"+i);if(!e)return;const[x,y]=xy(p),o=(i-(T.length-1)/2)*16;e.style.transform=`translate(${x+o}px,${y+4}px)`});sched()}
+function dice(v,sh){if(v!=null)DV=v;SH=sh;document.querySelectorAll("#dc,#dh").forEach(e=>{e.textContent=DV;e.classList.toggle("sh",!!sh)});sched()}
+function side(){const sd=$("#sd");if(!sd)return;const H=MD=="host",TP=MD=="team",bi=TP?TM:cur,mine=TP&&TM==cur&&!BZ&&!ACL.length;
+const hc=`<div class="tm hc on" ${K(cur)}><div class="tg">Сейчас ходит</div><b class="f">${E(T[cur])}</b>${H?`<div class="rr"><div class="dc" id="dh">${DV}</div><button class="btn" id="rb" onclick="roll()">🎲 Бросить кубик</button></div>`:TP&&cur==TM?`<div class="rr"><div class="dc" id="dh">${DV}</div>${mine?'<button class="btn" id="rb" onclick="ph(\'roll\');this.disabled=1">🎲 Бросить кубик</button>':""}</div>`:""}</div>`;
+const tms=T.map((t,i)=>`<div class="tm ${i==cur?"on":""}" ${K(i)}>${E(t)}<b class="f">${Math.min(P[i],N)} / ${N}</b><div class="bar" style="margin:6px 0 0"><i style="width:${Math.min(P[i],N)/N*100}%;transition:none"></i></div>${F[i].skip?'<div class="tg">⏸ пропустит ход</div>':""}${F[i].slow?'<div class="tg">🚧 бросок 1–3</div>':""}</div>`).join("");
+const can=TP&&bi==cur&&!BZ&&!ACL.length,bk=`<div class="tm" ${K(bi)}><b style="font-size:16px">🎒 ${TP?"Мой рюкзак":E(T[bi])}</b>${I[bi].length?I[bi].map((x,j)=>H?`<button class="jk" ${x=="a"?"disabled":""} onclick="use(${j})" title="${IT[x][2]}">${IT[x][0]} ${IT[x][1]}</button> `:can?`<button class="jk" ${x=="a"?"disabled":""} onclick="ph('use',${j})" title="${IT[x][2]}">${IT[x][0]} ${IT[x][1]}</button> `:`<span class="jk">${IT[x][0]} ${IT[x][1]}</span> `).join(""):'<div class="tg">Пусто. Ищи 🎁 на поле.</div>'}${bs&&bi==cur?'<div class="tg">🚀 +3 к броску</div>':""}</div>`;
+const tl=H?`<div class="tg" id="rs"></div><button class="jk" onclick="mu=!mu;side()">${mu?"🔇":"🔊"} звук${RM?" на ТВ":""} ${mu?"выключен":"включён"}</button>`:TP?`<div class="tg" id="rs"></div><button class="jk" onclick="changeTeam()">↩ Сменить команду</button>`:(sndOn?"":`<button class="jk" onclick="snd()">🔊 Включить звук</button>`);
+sd.innerHTML=hc+(H||TP?bk+tms:tms+bk)+`<p class="tg lg">${E(lg)}</p>`+tl;rstat();sched()}
+const M=h=>new Promise(r=>{window.rs=r;const d=document.createElement("div");d.className="m";d.id="m";d.innerHTML=`<div class="bx" ${K(cur)} data-mid="${++MID}">${h}</div>`;document.body.append(d)});
+const X=v=>{clearInterval(tv);$("#m").remove();rs(v)};
+async function mv(i,d){const s=d>0?1:-1;for(let k=0;k<Math.abs(d);k++){P[i]=Math.max(0,P[i]+s);place();side();SN.tick();if(P[i]>=N)break;await sl(280)}}
+async function roll(fx0){if(busy)return;busy=1;dice(null,1);let r;for(let k=0;k<9;k++){r=1+Math.random()*(F[cur].slow?3:6)|0;dice(r,1);SN.roll();await sl(70)}
+if(fx0)r=fx0;F[cur].slow=0;if(bs){r+=3;bs=0}dice(r,0);await mv(cur,r);let x=0;if(P[cur]<N)x=await({Q:card,L:look,S:ev,G:wheel,M:mem,C:order,K:task,R:fork}[ty(P[cur])]||(()=>0))();
+if(P[cur]>=N)return fin();if(x!="x")cur=(cur+1)%T.length;await turn();busy=0;side()}
+async function turn(){while(F[cur].skip){F[cur].skip=0;await M(`<h2>🚔 ${E(T[cur])} пропускает ход</h2><p>Допрос затянулся. Очки и клетки целы, просто ждём.</p><p><button class="btn" onclick="X()">Ок</button></p>`);cur=(cur+1)%T.length}}
+const give=(i,x)=>{if(I[i].length<3)I[i].push(x);else I[i][2]=x;lg=`${T[i]} получает ${IT[x][0]} ${IT[x][1]}`};
+function hit(i,k){const a=I[i].indexOf("a");if(a>=0){I[i].splice(a,1);lg=`🛡 ${T[i]}: алиби отменило помеху!`;return}F[i][k]=1;lg=`${T[i]}: ${k=="skip"?"пропустит ход":"бросок только 1–3"}`}
+async function use(j){if(busy)return;const x=I[cur][j];
+if(x=="b"){bs=1;I[cur].splice(j,1);return side()}
+if(x=="c"){busy=1;const n=await M(`<h2>🎯 Выбери бросок</h2><div class="fg">${[1,2,3,4,5,6].map(k=>`<button class="op" onclick="X(${k})">${k}</button>`).join("")}</div>`);I[cur].splice(j,1);busy=0;return roll(n)}
+const o=T.map((_,i)=>i).filter(i=>i!=cur);let g=o[0];if(o.length>1){busy=1;g=await M(`<h2>${IT[x][0]} На кого?</h2>${o.map(i=>`<button class="op" onclick="X(${i})">${E(T[i])}</button>`).join("")}`);busy=0}
+I[cur].splice(j,1);hit(g,x=="t"?"skip":"slow");side()}
+async function fx(f){const o=T.map((_,i)=>i).filter(i=>i!=cur),r=o[Math.random()*o.length|0];
+if(f=="x")return"x";if(f=="m3")await mv(cur,3);else if(f=="m2")await mv(cur,2);else if(f=="sw"){const l=P.indexOf(Math.max(...P));if(l!=cur){[P[l],P[cur]]=[P[cur],P[l]];place();await sl(400)}}else if(f=="i")give(cur,ri());else if(f=="gi")give(r,ri());else if(f=="ho")hit(r,"skip");else hit(cur,f);side()}
+async function wheel(){const w=WH[draw("w",WH.length)],p=M(`<div class="tg">🎁 Колесо бонусов · ${E(T[cur])}</div><h2 id="wh" style="min-height:2.6em">…</h2><p><button class="btn" id="wb" onclick="X()" disabled>Принято</button></p>`);
+for(let k=0;k<14;k++){$("#wh").textContent=WH[Math.random()*WH.length|0][0];SN.tick();await sl(80+k*18)}$("#wh").textContent=w[0];$("#wb").disabled=0;await p;const c=w[1];if(c[0]=="g"){give(cur,c[1]);side();return}return await fx(c)}
+async function mem(){const ch=[];while(ch.length<6){const j=draw("m",PR.length);if(!ch.includes(j))ch.push(j)}const c=ch.map(j=>PR[j]).flatMap((p,i)=>[[p[0],i],[p[1],i]]).sort(()=>Math.random()-.5);let a=null,er=0,ok=0,lock=0;
+const p=M(`<div class="tg">🧠 Мемори · ${E(T[cur])}</div><h2>Найди пары: термин и определение</h2><div class="fg" style="grid-template-columns:repeat(4,1fr)">${c.map((x,i)=>`<button class="op mc" data-i="${i}" style="min-height:72px;font-size:13px;margin:0;text-align:center">?</button>`).join("")}</div><div id="rv"></div>`);
+document.querySelectorAll(".mc").forEach(b=>b.onclick=async()=>{if(lock||b.disabled||b==a)return;const i=+b.dataset.i;b.textContent=c[i][0];if(!a){a=b;return}lock=1;const j=+a.dataset.i;
+if(c[j][1]==c[i][1]){b.disabled=a.disabled=1;b.classList.add("yes");a.classList.add("yes");ok++;SN.ok()}else{er++;await sl(900);b.textContent=a.textContent="?"}a=null;lock=0;
+if(ok==6){const s=er<3?4:er<6?3:2;$("#rv").innerHTML=`<div class="ex"><b>Готово! Ошибок: ${er}. +${s} клетки.</b></div><p><button class="btn" onclick="X(${s})">Дальше</button></p>`}});
+await mv(cur,await p)}
+async function chase(){let h=0,t=8;const p=M(`<div class="tg">🏃 Погоня · ${E(T[cur])}</div><h2>Лови беглеца! <span id="ch">0</span> · <span id="ct">8</span> с</h2><div style="position:relative;height:240px;border:2px dashed var(--ln);border-radius:8px;overflow:hidden"><button id="rn" style="position:absolute;font-size:44px;background:none;border:0;left:40%;top:40%">🏃</button></div><div id="rv"></div>`);
+const jp=()=>{const b=$("#rn");if(b){b.style.left=Math.random()*80+"%";b.style.top=Math.random()*70+"%"}};
+$("#rn").onclick=()=>{h++;SN.hit();$("#ch").textContent=h;jp()};
+const iv=setInterval(jp,800),it=setInterval(()=>{t--;$("#ct").textContent=t;if(t<=0){clearInterval(iv);clearInterval(it);$("#rn").remove();const s=Math.min(4,h>>1)+1;$("#rv").innerHTML=`<div class="ex"><b>Поймано: ${h}. +${s} клетки.</b></div><p><button class="btn" onclick="X(${s})">Дальше</button></p>`}},1000);
+await mv(cur,await p)}
+async function card(sc,f){if(sc==null)sc=P[cur]%S.length;const pf=sc<0?null:D.map((_,i)=>i).filter(i=>DT[i]==sc),k=draw("q",D.length,pf);cd=D[k];sc=DT[k];st=0;who=cur;fk=f||0;const c=cd,s=c[0]=="s";CARD=1;
+const v=await M(`<div class="tg">${S[sc][0]} ${S[sc][1]}${fk?" · 🌉 мост":""} · <span id="sb">${E(T[cur])}</span></div><h2>${E(c[1])}</h2>${hb()}<div id="bd">${s?c[2].map(x=>`<label class="ck"><input type="checkbox" class="cb"> <span class="hs">${E(x)}</span></label>`).join("")+`<p class="tg">Команда отвечает вслух, ведущий отмечает, что прозвучало. Каждый признак — шаг вперёд.</p><button class="btn hx" onclick="sf()">Засчитать</button>`:c[2].map((x,i)=>`<button class="op" onclick="ans(${i})">${E(x)}${i==c[3]?'<span class="ho hk"> ✓ верный</span>':""}</button>`).join("")}</div>`);CARD=0;
+if(fk)return v.w==cur;if(v.w>=0)await mv(v.w,v.s)}
+function sf(){const n=[...document.querySelectorAll(".cb")].filter(x=>x.checked).length;n>1?SN.ok():SN.no();X({w:n>1?cur:-1,s:n})}
+function ans(i){const c=cd,ok=i==c[3];document.querySelectorAll(".op").forEach((b,k)=>{if(k==i&&!ok){b.disabled=1;b.classList.add("no")}});
+if(!ok&&!st&&!fk&&T.length>1){SN.no();st=1;who=(cur+1)%T.length;$("#sb").textContent="Перехват: "+T[who];return}
+document.querySelectorAll(".op").forEach((b,k)=>{b.disabled=1;if(k==c[3])b.classList.add("yes")});ok?SN.ok():SN.no();
+$(".bx").insertAdjacentHTML("beforeend",`<div class="ex"><b>${ok?E(T[who])+": +2 клетки.":"Никто не угадал: все стоят на месте."}</b> ${E(c[4])}</div><p><button class="btn" onclick="X({w:${ok?who:-1},s:2})">Дальше</button></p>`)}
+async function fork(){const t=BR[P[cur]],v=await M(`<div class="tg">${E(T[cur])}</div><h2>🔀 Развилка</h2><button class="op" onclick="X(0)">🚶 Спокойный путь: +2 клетки</button><button class="op" onclick="X(1)">🌉 Мост через центр: ответь на карточку без перехвата, и фишка прыгнет на клетку ${t}</button>`);
+if(!v){await mv(cur,2);return}
+if(await card(-1,1)){lg=`${T[cur]} перебегает по мосту!`;P[cur]=t;place();side();SN.ok();await sl(700)}else lg=`${T[cur]} не прошёл мост`}
+async function task(){const q=TK[draw("k",TK.length)];let n=45;
+const p=M(`<div class="tg">🤝 Командное задание · ${E(T[cur])}</div><h2>${q}</h2><h2 class="f"><span id="tt">45</span> с</h2><p><button class="btn" onclick="X()">Готово</button></p>`);
+tv=setInterval(()=>{n--;$("#tt")&&($("#tt").textContent=n);SN.tick();if(n<=0)X()},1000);await p;
+JURY=1;const s=await M(`<h2>Жюри оценивает</h2><p>Остальные команды решают, сколько звёзд заслужила команда ${E(T[cur])}. Звёзды плюс один шаг за участие.</p><div class="fg">${[0,1,2,3].map(k=>`<button class="op" onclick="X(${k})">${"⭐".repeat(k)||"без звёзд"}</button>`).join("")}</div>`);JURY=0;SN.ok();await mv(cur,s+1)}
+function face(s,age){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;const r=n=>{h=(h*1103515245+12345)>>>0;return(h>>>8)%n},sk=["#f1c9a5","#e0ac84","#c68642","#8d5524","#f5d5b8"][r(5)],hr=age>55?"#b8bcc2":["#2b1d14","#5a3825","#8a5a2b","#d4a64a","#111"][r(5)],st=r(4),gl=r(3)==0,sh=["#4a6fa5","#7a9e7e","#b5651d","#6b5b95","#444"][r(5)],m=4+r(5);
+return`<svg viewBox="0 0 100 110"><rect width="100" height="110" fill="var(--bg)"/><path d="M8 110Q12 82 50 80Q88 82 92 110Z" fill="${sh}"/><rect x="43" y="66" width="14" height="16" fill="${sk}"/>${st==1?`<path d="M25 56Q22 18 50 18Q78 18 75 56L76 76 24 76Z" fill="${hr}"/>`:""}<ellipse cx="50" cy="50" rx="24" ry="28" fill="${sk}"/>${st==2?`<path d="M26 44Q26 30 32 28L29 48Z" fill="${hr}"/><path d="M74 44Q74 30 68 28L71 48Z" fill="${hr}"/>`:`<path d="M26 46Q24 20 50 20Q76 20 74 46Q64 30 50 32Q ${st==3?"40 28":"38 34"} 26 46Z" fill="${hr}"/>`}<circle cx="41" cy="48" r="2.6" fill="#222"/><circle cx="59" cy="48" r="2.6" fill="#222"/><path d="M35 41Q41 38 46 41M54 41Q59 38 65 41" stroke="${hr}" stroke-width="2" fill="none"/><path d="M40 62Q50 ${62+m} 60 62" stroke="#7a2e2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>${gl?`<g stroke="#222" stroke-width="1.8" fill="none"><circle cx="41" cy="48" r="7"/><circle cx="59" cy="48" r="7"/><path d="M48 48h4"/></g>`:""}</svg>`}
+async function look(){const n=draw("r",R.length);cr=R[n];const[t,S0,a,e]=cr,o=S0.map((s,i)=>[s,i]).sort(()=>Math.random()-.5);
+const v=await M(`<div class="tg">🕵️ Опознание · ${E(T[cur])}</div><h2>${E(t)}</h2><p class="tg">Лица у всех приветливые. Решайте по досье, а не по внешности.</p>${hb()}${vb(o)}<div class="fg">${o.map(([s,i])=>`<button class="fc" data-i="${i}" data-n="${E(s[0])}" data-a="${s[1]}" onclick="pk(${i},${a})">${face(s[0],s[1])}<b>${E(s[0])}, ${s[1]}</b><ul>${s[2].map(f=>`<li>${E(f)}</li>`).join("")}</ul>${i==a?'<div class="ho hk">✓ верный ответ</div>':""}</button>`).join("")}</div><div id="rv"></div>`);window.ex=e;await mv(cur,v)}
+function pk(i,a){document.querySelectorAll(".fc").forEach(b=>{b.disabled=1;const j=+b.dataset.i;if(j==a)b.classList.add("yes");else if(j==i)b.classList.add("no")});const ok=i==a,r=cr;ok?SN.ok():SN.no();$("#rv").innerHTML=`<div class="ex"><b>${ok?"В точку: +4 клетки.":"Не тот: стоишь на месте."}</b> ${E(r[3])}</div><p><button class="btn" onclick="X(${ok?4:0})">Дальше</button></p>`}
+async function ev(){const[t,f]=EV[draw("e",EV.length)];await M(`<div class="tg">🎴 Событие · ${E(T[cur])}</div><h2>${t}</h2><p><button class="btn" onclick="X()">Принято</button></p>`);return await fx(f)}
+function fin(){GS=2;WN=T[cur];SN.win();finScr(WN);sched()}
+function finScr(w){A.innerHTML=Array.from({length:30},()=>`<i class="cf" style="left:${Math.random()*100}%;animation-delay:${Math.random()*3}s">${["🎉","🕵️","🏆","⭐"][Math.random()*4|0]}</i>`).join("")+`<h1 style="font-size:40px">Дело закрыто</h1><h2>Победила команда: ${E(w)}</h2>${MD=="host"?'<p><button class="btn" onclick="home()">Новая игра</button></p>':""}`}
+const tabs=()=>MD=="team"?"":`<div class="tabs"><button class="on">🎲 Игра</button><button onclick="ansOpen()">📖 Ответы</button></div>`;
+function ansOpen(){if($("#am"))return;const d=document.createElement("div");d.className="am";d.id="am";d.innerHTML=`<div class="tabs"><button onclick="$('#am').remove()">🎲 Игра</button><button class="on">📖 Ответы</button></div><p class="tg">Видно только на этом устройстве. На ТВ не передаётся.</p>${ansHtml()}`;document.body.append(d)}
+function ansHtml(){let h="";S.forEach((sc,si)=>{h+=`<h3>${sc[0]} ${E(sc[1])}</h3>`;D.forEach((c,k)=>{if(DT[k]!=si)return;const a=c[0]=="s"?c[2].map(x=>"• "+E(x)).join("<br>"):E(c[2][c[3]])+(c[0]=="o"?" (лишний)":"");h+=`<div class="ar"><b>${E(c[1])}</b><div class="hk">✓ ${a}</div><div class="tg">${E(c[4]||"")}</div></div>`})});
+h+="<h3>🕵️ Опознание</h3>"+R.map(r=>{const p=r[1][r[2]];return`<div class="ar"><b>${E(r[0])}</b><div class="hk">✓ ${E(p[0])}, ${p[1]}</div><div class="tg">${E(r[3])}</div></div>`}).join("");
+h+="<h3>🧠 Мемори: пары</h3><div class=\"ar\">"+PR.map(p=>`<b>${E(p[0])}</b> — ${E(p[1])}`).join("<br>")+"</div>";
+h+="<h3>🎁 Колесо бонусов</h3><div class=\"ar\">"+WH.map(w=>E(w[0])).join("<br>")+"</div><h3>🎒 Предметы</h3><div class=\"ar\">"+Object.values(IT).map(x=>`${x[0]} <b>${E(x[1])}</b>: ${E(x[2])}`).join("<br>")+"</div><h3>🎴 События</h3><div class=\"ar\">"+EV.map(e=>E(e[0])).join("<br>")+"</div>";return h}
+let SPK=[];
+const yr=n=>n+(n%10==1&&n%100!=11?" год":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?" года":" лет");
+function vb(o){SPK=o.map(([s],k)=>({t:`${s[0]}, ${yr(s[1])}. ${s[2].join(". ")}.`,i:k,f:["Карина","Нина","Ева"].includes(s[0])?1:0}));return `<div class="ho"><div class="tg">🔊 Озвучить досье вслух${RM&&tvN()?" на ТВ":""}:</div><div class="sb">${o.map(([s],k)=>`<button class="jk" onclick="say(${k})">🔊 ${E(s[0])}</button>`).join("")}<button class="jk" onclick="say(-1)">▶ Все по очереди</button><button class="jk" onclick="say(-2)">⏹ Стоп</button></div></div>`}
+function say(k){const a=k==-2?[]:k==-1?SPK:[SPK[k]];if(RM&&tvN()>0){RM.emit("say",{a,c:1}).catch(()=>{})}else speak(a,1)}
+function speak(a,c){if(!window.speechSynthesis)return;if(c)speechSynthesis.cancel();const vs=speechSynthesis.getVoices().filter(v=>/^ru/i.test(v.lang));a.forEach(x=>{const u=new SpeechSynthesisUtterance(String(x.t).slice(0,400)),i=+x.i||0;u.lang="ru-RU";if(vs.length)u.voice=vs[i%vs.length];u.pitch=x.f?1.45+i*.03:[.7,.9,1,.8][i%4];u.rate=.95;speechSynthesis.speak(u)})}
+const OD=[["Этапы криминологического исследования",["Подготовительный","Исследовательский","Заключительный"]],
+["Стадии развития личности преступника",["Предкриминальная","Криминальная","Посткриминальная"]],
+["Элементы механизма совершения преступления по порядку",["Мотивация","Планирование: цель, объект, средства","Совершение и последствия"]],
+["Типы личности преступника: от слабой к глубокой антисоциальной направленности",["Случайный","Ситуационный","Неустойчивый","Злостный","Особо злостный"]],
+["Виды рецидива: от самого частого к самому редкому",["Простой (90,7 %)","Опасный (9,1 %)","Особо опасный (0,2 %)"]]];
+let ODN=[];
+async function order(){const n=draw("o",OD.length);const[ti,it]=OD[n],sh=it.map((x,i)=>[x,i]).sort(()=>Math.random()-.5);let nx=0,er=0;
+const p=M(`<div class="tg">🧩 Сборка по порядку · ${E(T[cur])}</div><h2>${E(ti)}</h2><p class="tg">Команда называет шаги по порядку, ведущий нажимает их один за другим.</p><div id="od">${sh.map(([x,i])=>`<button class="op od" data-i="${i}">${E(x)}</button>`).join("")}</div>${RM?`<div class="ho hb">✓ Верный порядок: ${it.map(E).join(" → ")}</div>`:""}<div id="rv"></div>`);
+document.querySelectorAll(".od").forEach(b=>b.onclick=()=>{if(b.disabled)return;if(+b.dataset.i==nx){nx++;b.disabled=1;b.classList.add("yes");b.textContent=nx+". "+b.textContent;SN.ok();if(nx==it.length){const s=er==0?4:er<3?3:2;$("#rv").innerHTML=`<div class="ex"><b>Готово! Ошибок: ${er}. +${s} клетки.</b></div><p><button class="btn" onclick="X(${s})">Дальше</button></p>`}}else{er++;SN.no();b.classList.add("no");setTimeout(()=>b.classList.remove("no"),700)}});
+await mv(cur,await p)}
+const OKT=["sine","square","sawtooth","triangle"];
+function rstat(){const e=$("#rs");if(!e)return;
+if(!RM){e.textContent=!FBOK?(MD=="host"?"ℹ Firebase не настроен: игра идёт на одном устройстве":"Firebase не настроен: заполните FB в начале файла"):(RC||MD=="host"?"⚠ Нет связи с Firebase":"");return}
+const n=tvN(),h=RM.peers().filter(p=>p.role=="host").length,cl=RM.claims(),ph=Object.keys(cl).filter(k=>cl[k]&&RM.has(cl[k])).length;
+e.textContent=MD=="tv"?(RMC?(h?"Ведущий подключён. Ждём начала игры…":"Ждём ведущего…")+" · комната "+RM.code:"Подключаемся…"):MD=="team"?(RMC?(h?"Ведущий на связи · комната "+RM.code:"Ждём ведущего…"):"Подключаемся…"):(RMC?"":"⏳ Подключаемся… ")+"🔑 "+RM.code+" · "+(n?"📺 экран ("+n+")":"📺 экран не найден")+" · 📱 телефонов: "+ph}
+const snd=()=>{sndOn=1;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}try{speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch(e){}bp(660,.12);side()};
+const joinForm=()=>FBOK&&!RC?`<p><input class="jc" id="jc" maxlength="4" placeholder="КОД" autocomplete="off" autocapitalize="characters"> <button class="btn" onclick="joinCode()">Войти</button></p>`:"";
+function joinCode(){const c=($("#jc").value||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.length<4)return;location.hash=`r=${c}&m=${MD}`;location.reload()}
+function tvWait(){A.innerHTML=`<div style="text-align:center;padding:10vh 0"><h1 style="font-size:clamp(40px,9vh,96px);margin:0">Штаб: охота</h1><p class="tg" id="rs" style="font-size:clamp(18px,3vh,32px)"></p>${joinForm()}${sndOn?"":'<p><button class="btn" onclick="snd();tvWait()" style="font-size:clamp(16px,2.6vh,28px)">🔊 Включить звук</button></p>'}</div>`;rstat()}
+function teamWait(){A.innerHTML=`<h1 style="font-size:36px;margin:24px 0 4px">Штаб: охота</h1><h2 style="margin:0 0 10px">📱 Телефон команды</h2><p class="tg" id="rs"></p>${joinForm()}<p class="tg">Когда ведущий начнёт игру, выберите свою команду.</p>`;rstat()}
+function tvMode(){if(!RM)return;location.hash=`r=${RM.code}&m=tv`;location.reload()}
+function snapM(){const m=$("#m");if(!m)return"";[...m.querySelectorAll("button,input")].forEach((e,i)=>e.dataset.k=i);const c=m.cloneNode(true);c.querySelectorAll(".ho,.hx").forEach(e=>e.remove());
+c.querySelectorAll(".fc").forEach(b=>{const v=b.querySelector("svg");if(v){const i=document.createElement("i");i.className="fs";i.dataset.n=b.dataset.n||"";i.dataset.a=b.dataset.a||"";v.replaceWith(i)}});
+c.querySelectorAll(".ck").forEach(l=>{const i=l.querySelector("input"),h=l.querySelector(".hs");if(i&&i.checked)i.setAttribute("checked","");else if(h)h.textContent="???"});
+c.querySelectorAll("[onclick]").forEach(e=>e.removeAttribute("onclick"));const b=c.querySelector(".bx");return b?b.outerHTML:""}
+const allowed=tm=>{if(JURY)return tm!=cur;if(CARD){if($("#m .ex"))return tm==who||tm==cur;return tm==who}return tm==cur};
+const acl=()=>$("#m")?T.map((_,i)=>i).filter(allowed):[];
+function flush(){tmo=0;if(MD!="host"||!RM)return;if(SQ.length)RM.fx("snd",SQ.splice(0,40));
+const s0=JSON.stringify(GS?{g:GS,w:WN,T,P,F,I,cur,bs,lg,dv:DV,sh:SH,bz:busy?1:0,ac:acl()}:{g:0});if(s0!=lastS){lastS=s0;RM.set("st",s0)}
+const m=snapM();if(m!=lastM){lastM=m;RM.set("md",m)}}
+function sched(){if(MD=="host"&&RM&&!tmo)tmo=setTimeout(flush,120)}
+function onInp(d){if(MD!="host"||GS!=1||!d||!RM)return;const tm=+d.tm;if(!(tm>=0&&tm<T.length)||RM.claims()[tm]!=d.c)return;
+if(d.a=="roll"){if(tm==cur&&!busy&&!$("#m"))roll();return}
+if(d.a=="use"){if(tm==cur&&!busy&&!$("#m")&&I[cur][+d.j])use(+d.j);return}
+if(d.a=="k"){const m=$("#m"),bx=m&&m.querySelector(".bx");if(!bx||String(d.mid)!=bx.dataset.mid)return;const e=[...m.querySelectorAll("button,input")][+d.k];if(!e||e.disabled||e.closest(".ck,.hx")||!allowed(tm))return;e.click()}}
+function applyState(o){LASTO=o;if(!o||!o.g){if(TG!=0){TG=0;MD=="team"?teamWait():tvWait()}return}
+if(o.g==2){if(TG!=2||TW!=String(o.w)){TG=2;TW=String(o.w);finScr(TW)}return}
+const nt=(o.T||[]).slice(0,3).map(String);if(!nt.length)return;T=nt;const pc=cur;P=T.map((_,i)=>Math.max(0,+(o.P||[])[i]||0));F=T.map((_,i)=>({skip:!!((o.F||[])[i]||{}).skip,slow:!!((o.F||[])[i]||{}).slow}));
+I=T.map((_,i)=>((o.I||[])[i]||[]).filter(x=>IT[x]).slice(0,3));cur=Math.min(T.length-1,Math.max(0,+o.cur||0));bs=o.bs?1:0;lg=String(o.lg||"");DV=o.dv==null?"🎲":String(o.dv).slice(0,2);SH=o.sh?1:0;
+BZ=o.bz?1:0;ACL=Array.isArray(o.ac)?o.ac.map(Number):[];
+let key=T.join("|");
+if(MD=="team"){if(!RM||!RM.ready())return;if(TM>=T.length)TM=-1;if(TM>=0&&RM.claims()[TM]!=RM.id&&!RM.claim(TM))TM=-1;
+if(TM<0){if(TG!=3||TKY!=key){TG=3;TKY=key}pickUI();return}key+="#"+TM}
+if(TG!=1||TKY!=key||!$("#sd")){TG=1;TKY=key;build()}else{place();side()}dice(DV,SH);
+if(MD=="team"){markRd();if(cur==TM&&pc!=cur&&navigator.vibrate)navigator.vibrate([120,60,120])}}
+function pickUI(){const cl=RM.claims();const m=$("#m");if(m)m.remove();A.innerHTML=`<h1 style="font-size:34px;margin:18px 0 6px">Выберите команду</h1><p class="tg">Комната ${RM.code}. Каждая команда играет со своего телефона.</p><div class="st">${T.map((t,i)=>{const bz=cl[i]&&cl[i]!=RM.id&&RM.has(cl[i]);return`<button class="btn" style="--k:var(--c${i});display:block;width:100%;margin:8px 0;padding:18px;font-size:20px;background:var(--k);color:#fff" ${bz?"disabled":""} onclick="pickTeam(${i})">${E(t)}${bz?" · занято":""}</button>`}).join("")}</div><p class="tg" id="rs"></p>`;rstat()}
+function pickTeam(i){if(!RM||!RM.claim(i))return;TM=i;try{localStorage.setItem("sh_tm_"+RM.code,i)}catch(e){}RM.presence({role:"team",team:i});LASTO&&applyState(LASTO);applyModal(LASTMD)}
+function changeTeam(){if(!RM)return;RM.release(TM);TM=-1;try{localStorage.removeItem("sh_tm_"+RM.code)}catch(e){}RM.presence({role:"team",team:-1});LASTO&&applyState(LASTO);applyModal("")}
+function ph(a,j){if(RM&&TM>=0){RM.send({a,j,tm:TM});if(navigator.vibrate)navigator.vibrate(15)}}
+document.addEventListener("click",e=>{if(MD!="team"||!RM||TM<0)return;const b=e.target.closest("#m [data-k]");if(!b||b.closest(".ck"))return;const bx=b.closest(".bx");RM.send({a:"k",k:+b.dataset.k,mid:bx?bx.dataset.mid:"",tm:TM});if(navigator.vibrate)navigator.vibrate(15)});
+function clean(h){const t=document.createElement("template");t.innerHTML=h;t.content.querySelectorAll("*").forEach(e=>{if(/^(script|iframe|object|embed|link|style|meta|base|form)$/i.test(e.tagName)){e.remove();return}[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^(href|src|srcdoc|formaction|xlink:href)$/i.test(a.name))e.removeAttribute(a.name)})});return t.content}
+function markRd(){const m=$("#m");if(m&&MD=="team")m.classList.toggle("rd",!ACL.includes(TM))}
+function applyModal(h){let m=$("#m");if(!h||(MD=="team"&&TM<0)){m&&m.remove();return}if(!m){m=document.createElement("div");m.className="m";m.id="m";document.body.append(m)}
+const f=clean(h);f.querySelectorAll(".fs").forEach(e=>{const w=document.createElement("template");w.innerHTML=face(e.dataset.n||"",+e.dataset.a||30);e.replaceWith(w.content)});m.replaceChildren(f);markRd()}
+const newCode=()=>[...Array(4)].map(()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("");
+function mkRoom(code){const db=firebase.database(),B=db.ref("rooms/"+code),id=Math.random().toString(36).slice(2,10),TS=firebase.database.ServerValue.TIMESTAMP;let off=0,peers={},claims={},gp=0,gc=0,pres={role:MD},cbp=[],cbc=null,conn=0;
+const R={code,id,now:()=>Date.now()+off,
+set:(k,v)=>B.child(k).set(v).catch(()=>{}),clear:k=>B.child(k).remove().catch(()=>{}),on:(k,f)=>B.child(k).on("value",x=>f(x.val())),
+fx:(k,d)=>{const r=B.child("fx").push({k,d:JSON.stringify(d),t:TS});setTimeout(()=>r.remove().catch(()=>{}),20000)},
+onfx:f=>B.child("fx").on("child_added",x=>{const v=x.val();if(!v||R.now()-v.t>6000)return;try{f(v.k,JSON.parse(v.d))}catch(e){}}),
+send:d=>B.child("inp").push({...d,c:id,t:TS}),
+oninp:f=>B.child("inp").on("child_added",x=>{const v=x.val();x.ref.remove().catch(()=>{});if(v&&R.now()-v.t<8000)f(v)}),
+peers:()=>Object.values(peers),has:i=>!!peers[i],claims:()=>claims,ready:()=>gp&&gc,
+presence:p=>{pres=p;if(conn)B.child("peers/"+id).set(p).catch(()=>{})},
+claim:i=>{const c=claims[i];if(c&&c!=id&&peers[c])return false;B.child("claims/"+i).set(id).catch(()=>{});claims[i]=id;return true},
+release:i=>{if(claims[i]==id){B.child("claims/"+i).remove().catch(()=>{});delete claims[i]}},
+onconn:f=>{cbc=f},onpeers:f=>{cbp.push(f)}};
+db.ref(".info/serverTimeOffset").on("value",x=>off=x.val()||0);
+db.ref(".info/connected").on("value",x=>{conn=!!x.val();if(conn){const me=B.child("peers/"+id);me.onDisconnect().remove();me.set(pres).catch(()=>{})}cbc&&cbc(conn)});
+B.child("peers").on("value",x=>{peers=x.val()||{};gp=1;cbp.forEach(f=>f())});
+B.child("claims").on("value",x=>{claims=x.val()||{};gc=1;cbp.forEach(f=>f())});
+return R}
+function cp(u){const f=()=>prompt("Скопируйте ссылку:",u);try{navigator.clipboard.writeText(u).then(()=>alert("Ссылка скопирована")).catch(f)}catch(e){f()}}
+function connUI(){const e=$("#cn");if(!e||MD!="host")return;
+if(!RM){e.innerHTML=FBOK?"":'<div class="hb" style="margin-top:12px">ℹ Чтобы играть с телефонов команд, заполните настройки Firebase в начале файла (const FB). Пока игра идёт на одном устройстве.</div>';return}
+if(e.dataset.c==RM.code)return;e.dataset.c=RM.code;
+const b=location.href.split("#")[0],lp=`${b}#r=${RM.code}&m=team`,lt=`${b}#r=${RM.code}&m=tv`;
+e.innerHTML=`<div class="sec" style="margin:14px 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div id="qr" style="background:#fff;padding:8px;border-radius:6px;min-width:100px;min-height:100px"></div><div style="flex:1;min-width:200px"><h2 style="margin:0 0 6px">📱 Телефоны команд</h2><p class="tg" style="margin:0 0 8px">Наведите камеру на QR или откройте ссылку. Код комнаты: <b class="f" style="font-size:24px">${RM.code}</b></p><button class="jk" data-u="${E(lp)}" onclick="cp(this.dataset.u)">📋 Ссылка для телефонов</button> <button class="jk" data-u="${E(lt)}" onclick="cp(this.dataset.u)">📋 Ссылка для ТВ</button> <button class="jk" onclick="tvMode()">📺 Этот экран станет ТВ</button></div></div>`;
+const q=$("#qr");if(q&&window.QRCode){try{new QRCode(q,{text:lp,width:120,height:120})}catch(x){}}}
+function roomInit(){if(!FBOK||!window.firebase){rstat();return}
+let code=RC;if(MD=="host"){code=code||localStorage.getItem("sh_room")||newCode();try{localStorage.setItem("sh_room",code)}catch(e){}}
+if(!code){rstat();return}
+try{firebase.apps.length||firebase.initializeApp(FB)}catch(e){rstat();return}
+RM=mkRoom(code);RC=code;
+if(MD=="team"){const v=localStorage.getItem("sh_tm_"+code);TM=v==null?-1:+v}
+RM.presence(MD=="team"?{role:"team",team:TM}:{role:MD});
+RM.onconn(c=>{RMC=c;rstat();connUI()});
+RM.onpeers(()=>{rstat();connUI();if(MD=="host"&&$("#sd"))side();if(MD=="team"&&LASTO&&(TM<0||TG!=1))applyState(LASTO)});
+if(MD=="host"){RM.clear("fx");RM.clear("inp");RM.oninp(onInp);sched();
+new MutationObserver(()=>sched()).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["style","class","disabled","checked"]});
+document.addEventListener("change",()=>sched())}
+else{RM.on("st",v=>{let o=null;try{o=v?JSON.parse(v):null}catch(e){}applyState(o)});RM.on("md",v=>{LASTMD=v||"";applyModal(LASTMD)});
+if(MD=="tv")RM.onfx((k,d)=>{if(k=="say"){if(!sndOn||!d||!Array.isArray(d.a))return;speak(d.a.slice(0,4).filter(x=>x&&typeof x.t=="string"),d.c)}else if(k=="snd"&&Array.isArray(d))d.slice(0,40).forEach(a=>{if(Array.isArray(a)&&OKT.includes(a[2]))bp(Math.min(4000,Math.max(40,+a[0]||440)),Math.min(1,+a[1]||.1),a[2],Math.min(.12,+a[3]||.05),Math.min(2,+a[4]||0))})})}
+rstat();connUI()}
+document.body.classList.toggle("tv",MD=="tv");document.body.classList.toggle("ph",MD=="team");
+MD=="tv"?tvWait():MD=="team"?teamWait():home();roomInit();
+
+</script></body></html>
