@@ -103,11 +103,111 @@ body.tv footer{display:none}
 .rd .bx::after{content:"👀 Сейчас отвечает другая команда";display:block;margin-top:12px;color:var(--mut);font-size:14px}
 .jc{font:700 30px Oswald,sans-serif;text-transform:uppercase;width:5em;padding:8px 12px;border:2px solid var(--ln);border-radius:6px;background:var(--p);color:var(--ink);text-align:center;letter-spacing:.2em}
 .ph .lgd{display:none}
+/* ===== UX v2: телефон (ведущий и команды) ===== */
+button,.jk,.op,.fc,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:820px){
+body:not(.tv) main{padding:10px 10px 90px}
+body:not(.tv) footer{padding:8px 8px 16px}
+body:not(.tv) .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0 6px;margin-bottom:6px}
+body:not(.tv) .tabs button{min-height:48px;font-size:17px}
+body:not(.tv) .btn{min-height:52px;font-size:18px;border-radius:10px}
+body:not(.tv) .jk{min-height:44px;font-size:15px;padding:8px 14px;margin-top:0}
+body:not(.tv) .tlr .jk{min-height:40px}
+body:not(.tv) .hbd summary{min-height:48px;display:flex;align-items:center}
+/* панель: ходящая команда закреплена сверху, кубик под большим пальцем */
+body:not(.tv) #sd{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+body:not(.tv) #sd>*{flex:1 1 100%;margin:0}
+body:not(.tv) #sd>.jk{flex:1 1 calc(50% - 4px)}
+body:not(.tv) #sd>.tm:has(>.bar){flex:1 1 calc(50% - 4px);min-width:0;padding:8px 10px}
+body:not(.tv) #sd>.tm:has(>.bar) b{font-size:20px}
+body:not(.tv) #sd>.tm:has(>.bar) .tg{font-size:12px}
+body:not(.tv) .tm.hc{position:sticky;top:58px;z-index:4;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+body:not(.tv) .tm.hc b{font-size:26px}
+body:not(.tv) .hc .btn{font-size:20px;min-height:64px}
+body:not(.tv) .hc .dc{width:64px;height:64px}
+body:not(.tv) .hbd{flex:1 1 100%}
+body:not(.tv) .bd{grid-template-columns:1fr}
+/* окна вопросов: шторка снизу, кнопка «Дальше» всегда под рукой */
+body:not(.tv) .m{align-items:flex-end;padding:0;overflow:hidden}
+body:not(.tv) .bx{max-width:none;border-radius:18px 18px 0 0;max-height:94dvh;max-height:94svh;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body:not(.tv) .bx h2{font-size:21px;margin:2px 0 10px}
+body:not(.tv) .bx p:has(>.btn),body:not(.tv) .bx .hx{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom,0px));z-index:3;background:var(--p);margin:10px -14px 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln);width:calc(100% + 28px)}
+body:not(.tv) .bx p:has(>.btn) .btn{width:100%}
+body:not(.tv) .bx .hx{width:calc(100% + 28px);border-radius:0}
+body:not(.tv) .op{min-height:54px;font-size:17px;padding:12px 14px;margin:8px 0}
+body:not(.tv) .ck{padding:14px;font-size:17px}.ck input{width:28px;height:28px;flex:none}
+body:not(.tv) .ch button{min-height:48px}
+body:not(.tv) .fg{gap:8px}
+body:not(.tv) .fc{padding:6px;font-size:14px}.fc svg{max-height:60px}.fc ul{font-size:13px;padding-left:16px;margin-top:4px}body:not(.tv) .ho .jk{min-height:40px;padding:6px 10px}
+body:not(.tv) .mc{min-height:64px!important;font-size:14px!important}
+body:not(.tv) .ho .sb{margin:6px 0}
+body:not(.tv) .ho .jk{flex:1 1 auto}
+body:not(.tv) .am{padding:10px 10px 30px}
+body:not(.tv) .bar{margin:6px 0 10px}
+#qt{font-size:1.25em}
+}
+/* ===== UX v2: ТВ — всё помещается на экран, без прокрутки ===== */
+body.tv{height:100vh;height:100dvh;overflow:hidden}
+.tv main{height:100vh;height:100dvh;padding:1.6vh 1.6vw;display:flex;flex-direction:column;min-height:0}
+.tv .gm{flex:1;min-height:0;height:100%;align-items:stretch;grid-template-columns:auto minmax(0,1fr);gap:2vw}
+.tv .gm .bw{margin:0;align-self:center;height:min(96vh,100%);width:auto;aspect-ratio:1;max-width:58vw}
+.tv .gm .bw svg{height:100%;width:100%}
+.tv #sd{max-height:none;height:100%;overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:1.1vh;font-size:clamp(14px,2.3vh,28px)}
+.tv #sd>*{flex:0 0 auto;margin:0}
+.tv .tm,.tv.many .tm{padding:1vh 1.2vw;border-left-width:1.2vh}
+.tv .tm b,.tv.many .tm b{font-size:clamp(20px,3.6vh,46px);line-height:1.05}
+.tv .tm .bar{margin:.6vh 0 0;height:.8vh}
+.tv .tm .tg{font-size:clamp(11px,1.7vh,22px);line-height:1.2}
+.tv .tm.hc{padding:1.4vh 1.2vw}
+.tv .tm.hc b{font-size:clamp(26px,5vh,60px)}
+.tv #sd>.lg{flex:1 1 0;min-height:0;overflow:hidden;font-size:clamp(14px,2.4vh,28px);line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;margin:0}
+.tv #sd .tm:has(img),.tv #sd .tm [style*="flex-wrap"]{gap:1vw}
+.tv #sd .tm canvas,.tv #sd .tm img{max-height:11vh;width:auto}
+/* окна на ТВ: компактнее, варианты в 2 колонки */
+.tv .m{align-items:center;overflow:hidden;padding:2vh 2vw}
+.tv .bx{max-width:min(1500px,96vw);max-height:96vh;max-height:96dvh;padding:2vh 2vw;overflow:hidden;font-size:clamp(16px,2.6vh,34px);line-height:1.25}
+.tv .bx h2{font-size:clamp(24px,4.2vh,52px);margin:.6vh 0 1.4vh}
+.tv .bx p{margin:.8vh 0}
+.tv .bar{margin:.8vh 0 1.2vh}
+.tv #bd,.tv #od{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 1.4vw}
+.tv #bd>*,.tv #od>*{margin:0}
+.tv #bd>:not(.op):not(.ck),.tv #od>:not(.op){grid-column:1/-1}
+.tv .op{padding:1.4vh 1.2vw;margin:.6vh 0;font-size:inherit}
+.tv .fg{gap:1.2vh 1.2vw;grid-template-columns:repeat(4,1fr)}
+.tv .fc{padding:1vh;font-size:clamp(13px,2.1vh,26px);line-height:1.2}
+.tv .fc svg{max-height:17vh}
+.tv .fc ul{margin:.6vh 0 0;padding-left:1.3em}
+.tv .ck{padding:1.2vh 1vw;margin:.5vh 0}
+.tv .ex{margin-top:1.2vh;padding:1.2vh 1vw;font-size:.92em}
+.tv .mc{min-height:9vh!important;font-size:clamp(13px,2.2vh,26px)!important}
+.tv .bx .tg{font-size:.8em}
+.tv .jc{font-size:clamp(24px,5vh,60px)}
+
+/* ===== v3 ===== */
+.cs details{margin:6px 0 10px;border:2px dashed var(--ok);border-radius:6px;padding:6px 10px;background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.cs summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.cs .hk{font-size:19px;margin-top:4px}
+.bx.pz{position:relative}.bx.pz::before{content:"⏸ Пауза";position:sticky;top:0;display:block;text-align:center;background:var(--c2);color:#000;font:700 1.1em Oswald,sans-serif;padding:6px;margin:-18px -18px 10px;z-index:4}
+.bx.pz .op,.bx.pz .fc,.bx.pz .ck,.bx.pz .mc,.bx.pz .od{pointer-events:none;opacity:.55}
+#thb{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:7;width:40px;height:40px;border-radius:50%;border:2px solid var(--ln);background:var(--p);font-size:18px;opacity:.55}
+.tv #thb{opacity:.12}
+.tk.cu>*{animation:pu .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes pu{to{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.tk.cu>*{animation:none}}
+#tb{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;background:var(--p);border:.8vh solid var(--k);border-radius:2vh;padding:2vh 4vw;font-size:clamp(28px,6vh,72px);box-shadow:0 2vh 6vh rgba(0,0,0,.4);animation:tbi 2.2s both;pointer-events:none}
+@keyframes tbi{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}12%,80%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0}}
+.tv .bx .tg:has(>#qt){float:right;font-size:1.4em;font-weight:700;margin-left:2vw}
+.tv #qt{font-size:2.2em;font-family:Oswald,sans-serif}
+.pd{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.pd li{display:flex;align-items:center;gap:12px;background:var(--p);border:2px solid var(--ln);border-left:10px solid var(--k);border-radius:8px;padding:10px 14px;font-size:1.1em}
+.pd li:first-child{border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 30%,transparent);font-size:1.35em}
+.pd span{font-size:1.6em}.pd i{margin-left:auto;font-style:normal;color:var(--mut);font-size:.8em}
+.tv .pd{font-size:clamp(18px,3.2vh,40px)}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-</head><body><main id="app"></main><footer>© 2026 Арсений Сарычев</footer>
+</head><body><main id="app"></main><footer>© 2026 Арсений Сарычев</footer><button id="thb" aria-label="Тема" onclick="thm()">🌓</button>
 <script>
 /* ===== НАСТРОЙКИ FIREBASE =====
    Вставьте сюда значения из Firebase Console: Project settings -> Your apps -> Web app -> firebaseConfig.
@@ -176,9 +276,14 @@ const PR=[["Виктимность","Риск стать жертвой"],["Ла
 const DK={};
 function draw(key,n,pref){const u=DK[key]||(DK[key]=[]);let a=[...Array(n).keys()].filter(i=>!u.includes(i));if(!a.length){u.length=0;a=[...Array(n).keys()]}let c=pref?a.filter(i=>pref.includes(i)):[];if(!c.length)c=a;const x=c[Math.random()*c.length|0];u.push(x);return x}
 const ri=()=>"bctfa"[draw("i",5)];
-const QS=70,QH='<div class="tg">⏱ <b id="qt">70</b> с</div>';
+const QS=70,QH='<div class="tg">⏱ <b id="qt">70</b> с<span class="ho"> <button class="jk" id="qpb" onclick="qtP()">⏸ Пауза</button> <button class="jk" onclick="QADD(30)">+30 с</button></span></div>';
 function qtStop(){clearInterval(QT);QT=0}
-function qtStart(sec,fn){qtStop();let n=sec;const e0=$("#qt");if(e0)e0.textContent=n;QT=setInterval(()=>{n--;const e=$("#qt");if(e){e.textContent=n;e.parentNode.style.color=n<=10?"var(--c0)":""}if(n<=0){qtStop();fn()}},1000)}
+function thm(){const r=document.documentElement,c=r.dataset.theme||"",n=c==""?"light":c=="light"?"dark":"";n?r.dataset.theme=n:delete r.dataset.theme;try{localStorage.setItem("sh_th",n)}catch(e){}}
+try{const v=localStorage.getItem("sh_th");v&&(document.documentElement.dataset.theme=v)}catch(e){}
+let QP=0,QADD=()=>{},LCUR=-1;
+const vib=p=>{try{MD!="tv"&&navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function qtP(){QP=QP?0:1;const b=document.querySelector("#m .bx");b&&b.classList.toggle("pz",!!QP);const k=$("#qpb");if(k)k.textContent=QP?"▶ Продолжить":"⏸ Пауза";sched()}
+function qtStart(sec,fn){qtStop();let n=sec;QP=0;const e0=$("#qt");if(e0)e0.textContent=n;const show=()=>{const e=$("#qt");if(e){e.textContent=n;e.parentNode.style.color=n<=10?"var(--c0)":""}};QADD=k=>{n+=k;show();sched()};QT=setInterval(()=>{if(QP)return;n--;show();if(n<=0){qtStop();vib([400]);fn()}},1000)}
 function hintUI(){const b=$("#hint");if(b)b.disabled=!HN[who]}
 function hint(){if(!CARD||!cd||cd[0]=="s"||!HN[who])return;const idx=b=>+b.getAttribute("onclick").match(/\d+/)[0],ops=[...document.querySelectorAll("#bd .op")].filter(b=>!b.disabled),w=ops.filter(b=>idx(b)!=cd[3]).sort(()=>Math.random()-.5).slice(0,Math.min(2,ops.length-2));w.forEach(b=>{b.disabled=1;b.classList.add("no")});HN[who]=0;const h=$("#hint");if(h)h.remove()}
 function saveG(){if(GS!=1)return;const o={T,P,F,I,cur,bs,lg,ST,HN,GL,LR,t:Date.now()},j=JSON.stringify(o);try{localStorage.setItem("sh_save",j)}catch(e){}RM&&RM.set("save",j)}
@@ -215,9 +320,10 @@ function home(){GS=0;sched();if(MD=="tv")return tvWait();if(MD=="team")return te
 function go(){T=TN.map((t,i)=>t.trim()||"Команда "+(i+1));P=T.map(()=>0);F=T.map(()=>({}));I=T.map(()=>[]);bs=0;lg="Бросай кубик!";cur=0;busy=0;LR=0;ST=T.map(()=>({ok:0,no:0,id:0}));HN=T.map(()=>1);SNP=null;clearSave();GS=1;build()}
 function build(){let c=Object.entries(BR).map(([a,b])=>{const p=xy(+a),q=xy(b);return`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--c2)" stroke-width="4" stroke-dasharray="10 8"/>`}).join("");for(let i=0;i<N;i++){const[x,y]=xy(i),k=i==GL%N?"F":ty(i);c+=`<circle class="cl ${k}" cx="${x}" cy="${y}" r="25"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="22">${({F:"🏁",L:"🕵️",S:"🎴",M:"🧠",G:"🎁",C:"🧩",R:"🔀",K:"🤝"})[k]||S[i%11][0]}</text>`}
 const bw=`<div class="bw"><svg viewBox="0 0 600 600" role="img" aria-label="Игровое поле">${c}${T.map((t,i)=>`<g class="tk" id="t${i}" ${K(i)}><circle cy="-9" r="7" fill="var(--k)" stroke="#fff" stroke-width="2"/><path d="M-10 9Q0-8 10 9Z" fill="var(--k)" stroke="#fff" stroke-width="2"/></g>`).join("")}</svg><div class="ct"><div class="dc" id="dc">${DV}</div><div class="tg lgd" style="max-width:200px;text-align:center">🔎 тема · 🕵️ опознание · 🧠 мемори · 🧩 сборка · 🎁 бонус · 🎴 событие · 🤝 командное · 🔀 развилка (мост)</div></div></div>`;A.innerHTML=MD=="tv"?`<div class="gm">${bw}<div id="sd"></div></div>`:`${tabs()}<div id="sd"></div><details class="hbd" ${MD=="host"&&!(RM&&tvN())?"open":""}><summary>🗺 Показать поле</summary>${bw}</details>`;place();side()}
-function place(){P.forEach((p,i)=>{const e=$("#t"+i);if(!e)return;const[x,y]=xy(p),o=(i-(T.length-1)/2)*(T.length>3?9:16);e.style.transform=`translate(${x+o}px,${y+4}px)`});sched()}
+function turnFx(){vib(80);document.querySelectorAll(".tk").forEach((e,i)=>e.classList.toggle("cu",i==cur));if(MD!="tv")return;const o=$("#tb");o&&o.remove();const d=document.createElement("div");d.id="tb";d.setAttribute("style",`--k:var(--c${cur})`);d.innerHTML=`<span>Ход:</span> <b class="f">${E(T[cur])}</b>`;document.body.append(d);setTimeout(()=>d.remove(),2200)}
+function place(){document.querySelectorAll(".tk").forEach((e,i)=>e.classList.toggle("cu",i==cur));P.forEach((p,i)=>{const e=$("#t"+i);if(!e)return;const[x,y]=xy(p),o=(i-(T.length-1)/2)*(T.length>3?9:16);e.style.transform=`translate(${x+o}px,${y+4}px)`});sched()}
 function dice(v,sh){if(v!=null)DV=v;SH=sh;document.querySelectorAll("#dc,#dh").forEach(e=>{e.textContent=DV;e.classList.toggle("sh",!!sh)});sched()}
-function side(){const sd=$("#sd");if(!sd)return;document.body.classList.toggle("many",T.length>3);const H=MD=="host",TP=MD=="team",bi=TP?TM:cur,mine=TP&&TM==cur&&!BZ&&!ACL.length;
+function side(){const sd=$("#sd");if(!sd)return;if(cur!==LCUR){const f=LCUR<0;LCUR=cur;if(!f&&GS==1)turnFx()}document.body.classList.toggle("many",T.length>3);const H=MD=="host",TP=MD=="team",bi=TP?TM:cur,mine=TP&&TM==cur&&!BZ&&!ACL.length;
 const hc=`<div class="tm hc on" ${K(cur)}><div class="tg">Сейчас ходит</div><b class="f">${E(T[cur])}</b>${H?`<div class="rr"><div class="dc" id="dh">${DV}</div><button class="btn" id="rb" onclick="roll()">🎲 Бросить кубик</button></div>`:TP&&cur==TM?`<div class="rr"><div class="dc" id="dh">${DV}</div>${mine?'<button class="btn" id="rb" onclick="ph(\'roll\');this.disabled=1">🎲 Бросить кубик</button>':""}</div>`:""}</div>`;
 const tms=T.map((t,i)=>`<div class="tm ${i==cur?"on":""}" ${K(i)}>${E(t)}<b class="f">${Math.min(P[i],GL)} / ${GL}</b><div class="bar" style="margin:6px 0 0"><i style="width:${Math.min(P[i],GL)/GL*100}%;transition:none"></i></div>${H&&RM&&!SOLO?(()=>{const c=RM.claims()[i];return c&&RM.has(c)?'<div class="tg">📱 телефон подключён</div>':'<div class="tg">📵 нет телефона — отправьте ссылку команды</div>'})():""}${F[i].skip?'<div class="tg">⏸ пропустит ход</div>':""}${F[i].slow?'<div class="tg">🚧 бросок 1–3</div>':""}</div>`).join("");
 const can=TP&&bi==cur&&!BZ&&!ACL.length,bk=`<div class="tm" ${K(bi)}><b style="font-size:16px">🎒 ${TP?"Мой рюкзак":E(T[bi])}</b>${I[bi].length?I[bi].map((x,j)=>H?`<button class="jk" ${x=="a"?"disabled":""} onclick="use(${j})" title="${IT[x][2]}">${IT[x][0]} ${IT[x][1]}</button> `:can?`<button class="jk" ${x=="a"?"disabled":""} onclick="ph('use',${j})" title="${IT[x][2]}">${IT[x][0]} ${IT[x][1]}</button> `:`<span class="jk">${IT[x][0]} ${IT[x][1]}</span> `).join(""):'<div class="tg">Пусто. Ищи 🎁 на поле.</div>'}${bs&&bi==cur?'<div class="tg">🚀 +3 к броску</div>':""}</div>`;
@@ -256,9 +362,10 @@ const iv=setInterval(jp,800),it=setInterval(()=>{t--;$("#ct").textContent=t;if(t
 await mv(cur,await p)}
 async function card(sc,f){if(sc==null)sc=P[cur]%S.length;const pf=sc<0?null:D.map((_,i)=>i).filter(i=>DT[i]==sc),k=draw("q",D.length,pf);cd=D[k];sc=DT[k];st=0;who=cur;fk=f||0;const c=cd,s=c[0]=="s";CARD=1;
 const hn=!s&&c[2].length>2?`<button class="jk" id="hint" onclick="hint()" style="margin-bottom:8px">🎲 50/50 (раз за игру)</button>`:"";
-const p=M(`<div class="tg">${S[sc][0]} ${S[sc][1]}${fk?" · 🌉 мост":""} · <span id="sb">${E(T[cur])}</span></div>${QH}<h2>${E(c[1])}</h2>${hb()}${hn}<div id="bd">${s?c[2].map(x=>`<label class="ck"><input type="checkbox" class="cb"> <span class="hs">${E(x)}</span></label>`).join("")+`<p class="tg">Команда отвечает вслух, ведущий отмечает, что прозвучало. Каждый признак — шаг вперёд.</p><button class="btn hx" onclick="sf()">Засчитать</button>`:c[2].map((x,i)=>`<button class="op" onclick="ans(${i})">${E(x)}${i==c[3]?'<span class="ho hk"> ✓ верный</span>':""}</button>`).join("")}</div>`);
+const p=M(`<div class="tg">${S[sc][0]} ${S[sc][1]}${fk?" · 🌉 мост":""} · <span id="sb">${E(T[cur])}</span></div>${QH}<h2>${E(c[1])}</h2>${hb()}${cs(c)}${hn}<div id="bd">${s?c[2].map(x=>`<label class="ck"><input type="checkbox" class="cb"> <span class="hs">${E(x)}</span></label>`).join("")+`<p class="tg">Команда отвечает вслух, ведущий отмечает, что прозвучало. Каждый признак — шаг вперёд.</p><button class="btn hx" onclick="sf()">Засчитать</button>`:c[2].map((x,i)=>`<button class="op" onclick="ans(${i})">${E(x)}${i==c[3]?'<span class="ho hk"> ✓ верный</span>':""}</button>`).join("")}</div>`);
 qtStart(QS,()=>{$(".hx")?sf():ans(-1)});hintUI();const v=await p;CARD=0;qtStop();
 if(fk)return v.w==cur;if(v.w>=0)await mv(v.w,v.s)}
+const cs=c=>`<div class="ho cs"><details><summary>🔑 Что говорить команде</summary><div class="hk">${c[0]=="s"?"• "+c[2].map(E).join("<br>• "):E(c[2][c[3]])+(c[0]=="o"?" (лишний)":"")}</div><div class="tg">${E(c[4]||"")}</div></details></div>`,csL=(S,a,e)=>`<div class="ho cs"><details><summary>🔑 Что говорить команде</summary><div class="hk">${E(S[a][0])}, ${S[a][1]}</div><div class="tg">${E(e||"")}</div></details></div>`;
 function sf(){const n=[...document.querySelectorAll(".cb")].filter(x=>x.checked).length;n>1?SN.ok():SN.no();ST[cur][n>1?"ok":"no"]++;X({w:n>1?cur:-1,s:n})}
 function ans(i){const c=cd,ok=i==c[3];ok?ST[who].ok++:ST[who].no++;document.querySelectorAll(".op").forEach((b,k)=>{if(k==i&&!ok){b.disabled=1;b.classList.add("no")}});
 if(!ok&&!st&&!fk&&T.length>1){SN.no();st=1;who=T.map((_,k)=>(cur+1+k)%T.length).filter(k=>k!=cur).sort((a,b)=>P[a]-P[b])[0];$("#sb").textContent="Перехват: "+T[who];qtStart(QS,()=>ans(-1));hintUI();return}
@@ -275,12 +382,12 @@ JURY=1;const s=await M(`<h2>Жюри оценивает</h2><p>Остальны�
 function face(s,age){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;const r=n=>{h=(h*1103515245+12345)>>>0;return(h>>>8)%n},sk=["#f1c9a5","#e0ac84","#c68642","#8d5524","#f5d5b8"][r(5)],hr=age>55?"#b8bcc2":["#2b1d14","#5a3825","#8a5a2b","#d4a64a","#111"][r(5)],st=r(4),gl=r(3)==0,sh=["#4a6fa5","#7a9e7e","#b5651d","#6b5b95","#444"][r(5)],m=4+r(5);
 return`<svg viewBox="0 0 100 110"><rect width="100" height="110" fill="var(--bg)"/><path d="M8 110Q12 82 50 80Q88 82 92 110Z" fill="${sh}"/><rect x="43" y="66" width="14" height="16" fill="${sk}"/>${st==1?`<path d="M25 56Q22 18 50 18Q78 18 75 56L76 76 24 76Z" fill="${hr}"/>`:""}<ellipse cx="50" cy="50" rx="24" ry="28" fill="${sk}"/>${st==2?`<path d="M26 44Q26 30 32 28L29 48Z" fill="${hr}"/><path d="M74 44Q74 30 68 28L71 48Z" fill="${hr}"/>`:`<path d="M26 46Q24 20 50 20Q76 20 74 46Q64 30 50 32Q ${st==3?"40 28":"38 34"} 26 46Z" fill="${hr}"/>`}<circle cx="41" cy="48" r="2.6" fill="#222"/><circle cx="59" cy="48" r="2.6" fill="#222"/><path d="M35 41Q41 38 46 41M54 41Q59 38 65 41" stroke="${hr}" stroke-width="2" fill="none"/><path d="M40 62Q50 ${62+m} 60 62" stroke="#7a2e2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>${gl?`<g stroke="#222" stroke-width="1.8" fill="none"><circle cx="41" cy="48" r="7"/><circle cx="59" cy="48" r="7"/><path d="M48 48h4"/></g>`:""}</svg>`}
 async function look(){const n=draw("r",R.length);cr=R[n];const[t,S0,a,e]=cr,o=S0.map((s,i)=>[s,i]).sort(()=>Math.random()-.5);
-const p=M(`<div class="tg">🕵️ Опознание · ${E(T[cur])}</div>${QH}<h2>${E(t)}</h2><p class="tg">Лица у всех приветливые. Решайте по досье, а не по внешности.</p>${hb()}${vb(o)}<div class="fg">${o.map(([s,i])=>`<button class="fc" data-i="${i}" data-n="${E(s[0])}" data-a="${s[1]}" onclick="pk(${i},${a})">${face(s[0],s[1])}<b>${E(s[0])}, ${s[1]}</b><ul>${s[2].map(f=>`<li>${E(f)}</li>`).join("")}</ul>${i==a?'<div class="ho hk">✓ верный ответ</div>':""}</button>`).join("")}</div><div id="rv"></div>`);qtStart(QS,()=>{if(!document.querySelector(".fc:disabled"))pk(-1,a)});const v=await p;window.ex=e;await mv(cur,v)}
+const p=M(`<div class="tg">🕵️ Опознание · ${E(T[cur])}</div>${QH}<h2>${E(t)}</h2><p class="tg">Лица у всех приветливые. Решайте по досье, а не по внешности.</p>${hb()}${csL(S0,a,e)}${vb(o)}<div class="fg">${o.map(([s,i])=>`<button class="fc" data-i="${i}" data-n="${E(s[0])}" data-a="${s[1]}" onclick="pk(${i},${a})">${face(s[0],s[1])}<b>${E(s[0])}, ${s[1]}</b><ul>${s[2].map(f=>`<li>${E(f)}</li>`).join("")}</ul>${i==a?'<div class="ho hk">✓ верный ответ</div>':""}</button>`).join("")}</div><div id="rv"></div>`);qtStart(QS,()=>{if(!document.querySelector(".fc:disabled"))pk(-1,a)});const v=await p;window.ex=e;await mv(cur,v)}
 function pk(i,a){document.querySelectorAll(".fc").forEach(b=>{b.disabled=1;const j=+b.dataset.i;if(j==a)b.classList.add("yes");else if(j==i)b.classList.add("no")});const ok=i==a,r=cr;qtStop();ok?(ST[cur].id++,SN.ok()):(ST[cur].no++,SN.no());$("#rv").innerHTML=`<div class="ex"><b>${ok?"В точку: +4 клетки.":"Не тот: стоишь на месте."}</b> ${E(r[3])}</div><p><button class="btn" onclick="X(${ok?4:0})">Дальше</button></p>`}
 async function ev(){const[t,f]=EV[draw("e",EV.length)];await M(`<div class="tg">🎴 Событие · ${E(T[cur])}</div><h2>${t}</h2><p><button class="btn" onclick="X()">Принято</button></p>`);return await fx(f)}
 function fin(){busy=0;const sc=i=>(ST[i]?ST[i].ok+ST[i].id:0),mx=Math.max(...P),a=T.map((_,i)=>i).filter(i=>P[i]==mx),bst=Math.max(...a.map(sc)),w=a.filter(i=>sc(i)==bst);cur=w[0];
 GS=2;clearSave();WN=w.length>1?w.map(i=>T[i]).join(" и ")+" (ничья)":T[w[0]];SN.win();finScr(WN);sched()}
-function finScr(w){A.innerHTML=Array.from({length:30},()=>`<i class="cf" style="left:${Math.random()*100}%;animation-delay:${Math.random()*3}s">${["🎉","🕵️","🏆","⭐"][Math.random()*4|0]}</i>`).join("")+`<h1 style="font-size:40px">Дело закрыто</h1><h2>Победила команда: ${E(w)}</h2><div class="sb">${T.map((t,i)=>`<div class="tm" ${K(i)}>${E(t)}<div class="tg">✓ верных ответов: ${(ST[i]||{}).ok||0}</div><div class="tg">✗ ошибок: ${(ST[i]||{}).no||0}</div><div class="tg">🕵️ опознаний: ${(ST[i]||{}).id||0}</div><div class="tg">🏁 клеток: ${Math.min(P[i]||0,GL)}</div></div>`).join("")}</div>${MD=="host"?'<p><button class="btn" onclick="home()">Новая игра</button></p>':""}`}
+function finScr(w){A.innerHTML=Array.from({length:30},()=>`<i class="cf" style="left:${Math.random()*100}%;animation-delay:${Math.random()*3}s">${["🎉","🕵️","🏆","⭐"][Math.random()*4|0]}</i>`).join("")+`<h1 style="font-size:40px">Дело закрыто</h1><h2>Победила команда: ${E(w)}</h2>${(()=>{const sc=i=>(ST[i]?ST[i].ok+ST[i].id:0),o=T.map((_,i)=>i).sort((a,b)=>Math.min(P[b],GL)-Math.min(P[a],GL)||sc(b)-sc(a));return`<ol class="pd">${o.map((i,r)=>`<li ${K(i)}><span>${["🥇","🥈","🥉"][r]||r+1}</span><b class="f">${E(T[i])}</b><i>${Math.min(P[i],GL)} / ${GL} · ✓ ${sc(i)}</i></li>`).join("")}</ol>`})()}<div class="sb">${T.map((t,i)=>`<div class="tm" ${K(i)}>${E(t)}<div class="tg">✓ верных ответов: ${(ST[i]||{}).ok||0}</div><div class="tg">✗ ошибок: ${(ST[i]||{}).no||0}</div><div class="tg">🕵️ опознаний: ${(ST[i]||{}).id||0}</div><div class="tg">🏁 клеток: ${Math.min(P[i]||0,GL)}</div></div>`).join("")}</div>${MD=="host"?'<p><button class="btn" onclick="home()">Новая игра</button></p>':""}`}
 const tabs=()=>MD=="team"?"":`<div class="tabs"><button class="on">🎲 Игра</button><button onclick="ansOpen()">📖 Ответы</button></div>`;
 function ansOpen(){if($("#am"))return;const d=document.createElement("div");d.className="am";d.id="am";d.innerHTML=`<div class="tabs"><button onclick="$('#am').remove()">🎲 Игра</button><button class="on">📖 Ответы</button></div><p class="tg">Видно только на этом устройстве. На ТВ не передаётся.</p>${ansHtml()}`;document.body.append(d)}
 function ansHtml(){let h="";S.forEach((sc,si)=>{h+=`<h3>${sc[0]} ${E(sc[1])}</h3>`;D.forEach((c,k)=>{if(DT[k]!=si)return;const a=c[0]=="s"?c[2].map(x=>"• "+E(x)).join("<br>"):E(c[2][c[3]])+(c[0]=="o"?" (лишний)":"");h+=`<div class="ar"><b>${E(c[1])}</b><div class="hk">✓ ${a}</div><div class="tg">${E(c[4]||"")}</div></div>`})});
@@ -315,7 +422,7 @@ let WL=null;async function wake(){if(MD!="tv"||WL||!navigator.wakeLock)return;tr
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)wake()});document.addEventListener("click",()=>wake());
 const fsB=()=>document.documentElement.requestFullscreen?`<button class="jk" onclick="fsT()">⛶ Во весь экран</button> `:"";
 function tvWait(){A.innerHTML=`<div style="text-align:center;padding:4vh 0"><h1 style="font-size:clamp(40px,9vh,96px);margin:0">Игра</h1><p class="tg" id="rs" style="font-size:clamp(18px,3vh,32px)"></p>${joinForm()}<div id="cn" style="display:flex;flex-direction:column;align-items:center"></div>${sndOn?"":'<p><button class="btn" onclick="snd();tvWait()" style="font-size:clamp(16px,2.6vh,28px)">🔊 Включить звук</button></p>'}<p>${fsB()}<button class="jk" onclick="exitMode()">↩ Выйти из режима ТВ (стать ведущим)</button></p></div>`;rstat();connUI();wake()}
-function teamWait(){A.innerHTML=`<h1 style="font-size:36px;margin:24px 0 4px">Игра</h1><h2 style="margin:0 0 10px">📱 Телефон команды</h2><p class="tg" id="rs"></p>${joinForm()}${TLQ!=null&&/^[0-5]$/.test(TLQ)?`<div class="tm" ${K(+TLQ)} style="margin:12px 0"><div class="tg">Вход по ссылке команды</div><b class="f" style="font-size:24px">${E((PN&&PN[+TLQ])||"Команда "+(+TLQ+1))}</b><div class="tg">Когда ведущий начнёт игру, телефон сам откроет вашу команду.</div></div>`:'<p class="tg">Когда ведущий начнёт игру, выберите свою команду.</p>'}<p><button class="jk" onclick="exitMode()">↩ Стать ведущим</button></p>`;rstat()}
+function teamWait(){A.innerHTML=`<h1 style="font-size:36px;margin:24px 0 4px">Игра</h1><h2 style="margin:0 0 10px">📱 Телефон команды</h2><div class="hb">1️⃣ Выберите свою команду · 2️⃣ Когда ваш ход, нажмите «Бросить кубик» · 3️⃣ Отвечайте на вопросы нажатием на вариант</div><p class="tg" id="rs"></p>${joinForm()}${TLQ!=null&&/^[0-5]$/.test(TLQ)?`<div class="tm" ${K(+TLQ)} style="margin:12px 0"><div class="tg">Вход по ссылке команды</div><b class="f" style="font-size:24px">${E((PN&&PN[+TLQ])||"Команда "+(+TLQ+1))}</b><div class="tg">Когда ведущий начнёт игру, телефон сам откроет вашу команду.</div></div>`:'<p class="tg">Когда ведущий начнёт игру, выберите свою команду.</p>'}<p><button class="jk" onclick="exitMode()">↩ Стать ведущим</button></p>`;rstat()}
 function tvMode(){if(!RM)return;if(!confirm("Этот экран станет ТВ. Управлять игрой нужно будет с другого устройства: на ТВ появится QR для телефона ведущего. Продолжить?"))return;location.hash=`r=${RM.code}&m=tv`;location.reload()}
 function exitMode(){location.hash=RM?`r=${RM.code}`:"";location.reload()}
 function snapM(){const m=$("#m");if(!m)return"";[...m.querySelectorAll("button,input")].forEach((e,i)=>e.dataset.k=i);const c=m.cloneNode(true);c.querySelectorAll(".ho,.hx").forEach(e=>e.remove());
